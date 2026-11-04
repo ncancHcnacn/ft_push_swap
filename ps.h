@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/10/31 03:47:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/04 16:56:37 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,10 @@
 # endif
 
 //PROTOTYPES
+//DISORDER
+int		compute_disorder(int *mat);
+//UTILS
+int		m_strcmp(const char *s1, const char *s2);
 //PRINT UTILS
 void	pstr(const char *str, int fd);
 void	pint(int nbr, int fd);
