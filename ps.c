@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 02:07:53 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/04 20:12:16 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,27 @@
 
 int	main(int ac, char **av)
 {
+	if (ac == 1)
+		return (NULL);
+	if (!m_strcmp(av[1] == "--bench"))
+	{
+		if (flag_checker(av[2]))
+		{
+
+		}
+		//BENCh exe
+		//strcmp av2
+		//algo
+		//return
+	}
+	if (flag_checker(av[1]))
+	{
+		//TAKE THE ALGORITHM
+	}
+	else
+	{
+		// ADAPTATIVE
+	}
 	//PARSE LE NB D'INT QUE L'ON DONNE
 	//
 	//SI LE DERNIER AV == "--BENCH"

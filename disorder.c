@@ -6,13 +6,13 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 02:09:13 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 16:46:57 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/04 18:58:19 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ps.h"
 
-int	compute_disorder(int *mat)
+int	compute_disorder(int *mat) //SWITCH EN LST
 {
 	int	mistakes;
 	int	total_pairs;

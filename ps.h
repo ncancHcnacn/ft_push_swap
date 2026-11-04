@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 18:52:10 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/04 19:07:26 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,6 +27,7 @@
 # ifndef STDERR
 #  define STDERR 2
 # endif
+
 
 typedef	struct	s_list
 {
