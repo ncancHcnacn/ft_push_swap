@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/02 13:28:48 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/04 02:07:53 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,8 +18,8 @@ int	main(int ac, char **av)
 	//PARSE LE NB D'INT QUE L'ON DONNE
 	//
 	//SI LE DERNIER AV == "--BENCH"
-	//	-computer disorder
-	//	-the name of stategy
+	//	- computer disorder
+	//	- the name of stategy
 	//	- the total number of operations
 	//	- the count of each operation
 	//
@@ -28,5 +28,10 @@ int	main(int ac, char **av)
 	//	- intergers outside the valid range
 	//	- duplicate values
 	//	- ...
-	//
+	// ON RECUPERE LES NB
+	// ON EN FAIT UN TABLEAU DE INT
+	// ON CALCULE LE DESORDRE ET LA TAILLE
+	// ON REGARDE SI IL Y A UN FLAG
+	// ON ORIENTE VERS UNE STRATEGIE DE TRI
+	// - soit en liste chaine, soit en tableau de int
 }
