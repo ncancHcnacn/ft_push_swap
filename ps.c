@@ -38,6 +38,25 @@ void	flags_getter(int ac, char **av, t_config *config)
 	}
 }
 
+t_list	*get_data(t_config *config, char **av)
+{
+	t_list	*stacka;
+
+	if (!av[config->starting_index])
+		return (NULL);
+	if (av[config->starting_index + 1] == NULL)
+	{
+		stacka = m_lstcreator(m_split(av[config->starting_index], " "));
+		if (!stacka)
+			return (NULL);
+	}
+	else
+	{
+		stacka = m_lstcreator(av + config->starting_index);
+	}
+	return (stacka);
+}
+
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -51,7 +70,9 @@ int	main(int ac, char **av)
 	printf("\nbench = %d", config.bench);
 	printf("\nstarting_index = %d", config.starting_index);
 
-	stacka = m_lstcreator(&config, ac, av);
+	stacka = get_data(&config, av);
+	if (!stacka)
+		return (0);
 
 	tmp = stacka;
 	printf("\n=== AFFICHAGE STACKA ===");

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps.h"
+#include "includes/ps.h"
 
 int	compute_disorder(int *mat) //SWITCH EN LST
 {

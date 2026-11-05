@@ -73,7 +73,7 @@ int	m_atoi(const char *str);
 //LST_UTILS
 t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
-t_list	*m_lstcreator(t_config *config, int ac, char **av);
+t_list	*m_lstcreator(char **av);
 //PRINT_UTILS
 void	pstr(const char *str, int fd);
 void	pint(int nbr, int fd);
@@ -82,5 +82,13 @@ int	flags_checker(const char *flag);
 void	flags_getter(int ac, char **av, t_config *config);
 //DISORDER
 int	compute_disorder(int *mat);
+//STACK_CREATION
+t_list	*get_data(t_config *config, char **av);
+//SPLIT_UTILS
+int	is_sep(char c, char *charset);
+int	count_words(char *str, char *charset);
+char	*get_words(char *str, char *charset);
+char	**tab_creator_split(char *str, char *charset);
+char	**m_split(char *str, char *charset);
 
 #endif

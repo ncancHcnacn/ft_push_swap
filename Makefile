@@ -8,6 +8,7 @@ SRC = ps.c \
 	  srcs/utils/basic_utils.c \
 	  srcs/utils/print_utils.c \
 	  srcs/utils/lst_utils.c \
+	  srcs/utils/split_utils.c \
 
 OBJ = $(SRC:.c=.o)
 

@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../includes/bsq.h"
+#include "../../includes/ps.h"
 
 int	is_sep(char c, char *charset)
 {
@@ -79,7 +79,7 @@ char	**tab_creator_split(char *str, char *charset)
 	return (tab);
 }
 
-char	**ft_split(char *str, char *charset)
+char	**m_split(char *str, char *charset)
 {
 	int		i;
 	char	**tab;

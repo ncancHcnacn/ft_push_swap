@@ -46,17 +46,17 @@ void	m_lstadd_back(t_list **lst, t_list *new)
 	return ;
 }
 
-t_list	*m_lstcreator(t_config *config, int ac, char **av)
+t_list	*m_lstcreator(char **av)
 {
 	t_list	*stacka;
 	t_list	*new_node;
 	int		i;
 
 	stacka = NULL;
-	i = config->starting_index;
-	while (i < ac)
+	i = 0;
+	while (av[i])
 	{
-		new_node = m_lstnew(av[i], i - config->starting_index);
+		new_node = m_lstnew(av[i], i);
 		if (!new_node)
 			return (NULL);
 		m_lstadd_back(&stacka, new_node);
