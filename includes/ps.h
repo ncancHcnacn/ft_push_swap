@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 19:07:26 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/05 18:56:00 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,16 @@
 //INCLUDES
 # include <unistd.h>
 # include <stdlib.h>
+# include <stdlib.h>
+# include <stdio.h>
 
 //DEFINES
+# ifndef TRUE
+#  define TRUE 1
+# endif
+# ifndef FALSE
+#  define FALSE 0
+# endif
 # ifndef STDIN
 #  define STDIN 0
 # endif
@@ -28,28 +36,51 @@
 #  define STDERR 2
 # endif
 
+typedef struct	s_config
+{
+	int		bench;
+	char	*method;
+	int		disorder;
+	int		total_op;
+	int		starting_index;
+	int		size;
+	int		sa_total;
+	int		sb_total;
+	int		ss_total;
+	int		pa_total;
+	int		pb_total;
+	int		ra_total;
+	int		rb_total;
+	int		rr_total;
+	int		rra_total;
+	int		rrb_total;
+	int		rrr_total;
+}	t_config;
 
 typedef	struct	s_list
 {
-	int				*value;
-	int				*priority;
+	int				value;
+	int				index;
+	int				priority;
 	struct	s_list	*next;
-	struct	s_list	*before;
+	struct	s_list	*prev;
 }	t_list;
 
-//PROTOTYPES
-//DISORDER
-int		compute_disorder(int *mat);
 //UTILS
-int		m_strcmp(const char *s1, const char *s2);
-//LST UTILS
-t_list	*m_lstnew(int value);
-void	m_lstadd_front(t_list **lst, t_list *new);
+//BASIC_UTILS
+int	m_strcmp(const char *s1, const char *s2);
+int	m_atoi(const char *str);
+//LST_UTILS
+t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
-int		m_lstsize(t_list *lst);
-t_list	*m_lstlast(t_list *lst);
-//PRINT UTILS
+t_list	*m_lstcreator(t_config *config, int ac, char **av);
+//PRINT_UTILS
 void	pstr(const char *str, int fd);
 void	pint(int nbr, int fd);
+//FLAGS_MANAGER
+int	flags_checker(const char *flag);
+void	flags_getter(int ac, char **av, t_config *config);
+//DISORDER
+int	compute_disorder(int *mat);
 
 #endif

@@ -5,13 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/04 16:54:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 20:08:54 by ncanchel         ###   ########.fr       */
+/*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
+/*   Updated: 2026/11/05 18:59:55 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../ps.h"
-#include <stdio.h>
+#include "../../includes/ps.h"
 
 int	m_strcmp(const char *s1, const char *s2)
 {
@@ -25,18 +24,26 @@ int	m_strcmp(const char *s1, const char *s2)
 	return (s1[i] - s2[i]);
 }
 
-int	flag_checker(const char *av)
+int	m_atoi(const char *str)
 {
-	if (!av)
-		return (0);
-	else if (!m_strcmp(av, "--simple"))
-		return (1);
-	else if (!m_strcmp(av, "--medium"))
-		return (1);
-	else if (!m_strcmp(av, "--complex"))
-		return (1);
-	else if (!m_strcmp(av, "--adaptative"))
-		return (1);
-	else
-		return (0);
+	int	result;
+	int	 sign;
+	int	i;
+
+	i = 0;
+	result = 0;
+	sign = 1;
+	while ((str[i] >= 9 && str[i] <= 13) && str[i] == 32)
+		i++;
+	if (str[i] == '-' || str[i] == '+')
+	{
+		if (str[i] == '-')
+			sign *= -1;
+	}
+	while (str[i] >= '0' && str[i] <= '9')
+	{
+		result = (result * 10) + (str[i] - '0');
+		i++;
+	}
+	return (result * sign);
 }

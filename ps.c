@@ -6,53 +6,59 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 20:12:16 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/05 18:55:28 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps.h"
+#include "includes/ps.h"
 
+
+int	flags_checker(const char *flag)
+{
+	return ((!m_strcmp(flag, "--simple"))
+			|| (!m_strcmp(flag, "--medium"))
+			|| (!m_strcmp(flag, "--complex"))
+			|| (!m_strcmp(flag, "--adaptative")));
+}
+
+void	flags_getter(int ac, char **av, t_config *config)
+{
+	config->starting_index = 1;
+	config->bench = FALSE;
+	config->method = "--adaptative";
+	while (config->starting_index < ac)
+	{
+		if (!m_strcmp(av[config->starting_index], "--bench"))
+			config->bench = TRUE;
+		else if (flags_checker(av[config->starting_index]))
+			config->method = av[config->starting_index];
+		else
+			break;
+		config->starting_index += 1;
+	}
+}
 
 int	main(int ac, char **av)
 {
-	if (ac == 1)
-		return (NULL);
-	if (!m_strcmp(av[1] == "--bench"))
-	{
-		if (flag_checker(av[2]))
-		{
+	t_config	config;
+	t_list		*stacka;
+	t_list		*tmp;
 
-		}
-		//BENCh exe
-		//strcmp av2
-		//algo
-		//return
-	}
-	if (flag_checker(av[1]))
+	flags_getter(ac, av, &config);
+
+	printf("=== AFFICHAGE CONFIG ===\n");
+	printf("%s", config.method);
+	printf("\nbench = %d", config.bench);
+	printf("\nstarting_index = %d", config.starting_index);
+
+	stacka = m_lstcreator(&config, ac, av);
+
+	tmp = stacka;
+	printf("\n=== AFFICHAGE STACKA ===");
+	while (tmp)
 	{
-		//TAKE THE ALGORITHM
+		printf("\n%d", tmp->value);
+		tmp = tmp->next;
 	}
-	else
-	{
-		// ADAPTATIVE
-	}
-	//PARSE LE NB D'INT QUE L'ON DONNE
-	//
-	//SI LE DERNIER AV == "--BENCH"
-	//	- computer disorder
-	//	- the name of stategy
-	//	- the total number of operations
-	//	- the count of each operation
-	//
-	//IF ERROR, PRINT "Error\n"
-	//	- arguments that are not int
-	//	- intergers outside the valid range
-	//	- duplicate values
-	//	- ...
-	// ON RECUPERE LES NB
-	// ON EN FAIT UN TABLEAU DE INT
-	// ON CALCULE LE DESORDRE ET LA TAILLE
-	// ON REGARDE SI IL Y A UN FLAG
-	// ON ORIENTE VERS UNE STRATEGIE DE TRI
-	// - soit en liste chaine, soit en tableau de int
+	return (0);
 }

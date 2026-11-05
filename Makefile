@@ -1,11 +1,13 @@
 NAME = push_swap
 
 CC = cc
-AR = ar
 CFLAGS = -Wall -Wextra -Werror
-ARFLAGS := rcs
 
-SRC = 
+SRC = ps.c \
+	  disorder.c \
+	  srcs/utils/basic_utils.c \
+	  srcs/utils/print_utils.c \
+	  srcs/utils/lst_utils.c \
 
 OBJ = $(SRC:.c=.o)
 
@@ -13,7 +15,7 @@ OBJ = $(SRC:.c=.o)
 			$(CC) $(CFLAGS) -c $< -o $@
 
 $(NAME):		$(OBJ)
-			$(AR) $(ARFLAGS) $(NAME) $(OBJ)
+			$(CC) $(CFLAGS) $(OBJ) -o $(NAME)
 
 all: $(NAME)
 

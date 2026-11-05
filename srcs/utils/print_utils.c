@@ -6,11 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:28 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/04 01:12:19 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/05 18:58:40 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ps.h"
+#include "../../includes/ps.h"
 
 void	pstr(const char *str, int fd)
 {
