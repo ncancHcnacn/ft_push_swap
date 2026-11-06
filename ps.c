@@ -59,6 +59,14 @@ t_list	*get_data(t_config *config, char **av)
 
 int	main(int ac, char **av)
 {
+
+	// CHANGER LE SPLIT POUR CELUI DE LIBFT
+	// PARSING DANS LE ATOI SUR CHAQUE AV
+	// FAIRE FULL FREE SUR LA LISTE EN CAS ERREUR OU FIN PROG
+	// FAIRE LE FLOAT DU RETOUR DISORDER DU BENCH
+	// FAIRE LE BENCH
+	// OPTI LES FONCTIONS
+	// CLEAN LES FICHIERS + DIR
 	t_config	config;
 	t_list		*stacka;
 	t_list		*tmp;

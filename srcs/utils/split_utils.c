@@ -89,9 +89,7 @@ char	**m_split(char *str, char *charset)
 	while (*str)
 	{
 		while (*str && is_sep(*str, charset))
-		{
 			str++;
-		}
 		if (*str)
 		{
 			tab[i] = get_word(str, charset);
