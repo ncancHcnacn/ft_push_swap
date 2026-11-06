@@ -6,15 +6,9 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-<<<<<<< Updated upstream
-<<<<<<< Updated upstream
-/*   Updated: 2026/11/06 11:50:24 by ncanchel         ###   ########.fr       */
-=======
+/*   Updated: 2026/11/06 12:18:18 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
->>>>>>> Stashed changes
-=======
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
->>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 
