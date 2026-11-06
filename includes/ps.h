@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 12:18:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 13:46:31 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -43,20 +43,20 @@ typedef struct	s_config
 	int		bench;
 	char	*method;
 	int		disorder;
-	int		total_op;
+	int		opp_t;
 	int		starting_index;
 	int		size;
-	int		sa_total;
-	int		sb_total;
-	int		ss_total;
-	int		pa_total;
-	int		pb_total;
-	int		ra_total;
-	int		rb_total;
-	int		rr_total;
-	int		rra_total;
-	int		rrb_total;
-	int		rrr_total;
+	int		sa_t;
+	int		sb_t;
+	int		ss_t;
+	int		pa_t;
+	int		pb_t;
+	int		ra_t;
+	int		rb_t;
+	int		rr_t;
+	int		rra_t;
+	int		rrb_t;
+	int		rrr_t;
 }	t_config;
 
 typedef	struct	s_list

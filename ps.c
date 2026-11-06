@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 12:05:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 14:36:02 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,14 +55,35 @@ t_list	*get_data(t_config *config, char **av)
 	return (stacka);
 }
 
+void	bench_exe(t_config *config)
+{
+	if (!config)
+		return ;
+	config->opp_t = config->sa_t + config->sb_t + config->ss_t + config->pa_t
+		+ config->pb_t + config->ra_t + config->rb_t + config->rr_t
+		+ config->rra_t + config->rrb_t + config->rrr_t;
+	m_printf(STDERR, "[bench] disorder: %f\n", config->disorder);
+	if (!m_strcmp(config->method, "--simple"))
+		m_printf(STDERR, "[bench] strategy: Simple / O(n^2)\n");
+	if (!m_strcmp(config->method, "--medium"))
+		m_printf(STDERR, "[bench] strategy: Medium / O(n√n)\n");
+	if (!m_strcmp(config->method, "--complex"))
+		m_printf(STDERR, "[bench] strategy: Complex / O(n log n)\n");
+	//C'EST LA MERDE POUR LE ADAPTATIF
+	m_printf(STDERR, "[bench] total_ops: %d\n", config->opp_t);
+	m_printf(STDERR, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
+			config->sa_t, config->sb_t, config->ss_t, config->pa_t,
+			config->pb_t);
+	m_printf(STDERR, "[bench] ra:  %d  rb  %d  rr:  %d  rra:  %d",
+			config->ra_t, config->rb_t, config->rr_t, config->rra_t);
+	m_printf(STDERR, "  rrb:  %d  rrr:  %d\n", config->rrb_t, config->rrr_t);
+	return ;
+}
+
 int	main(int ac, char **av)
 {
-	// JE RAMENE MON PRINTF AVEC UN FORMAT POUR FLOAT
 	// CHANGER LE SPLIT POUR CELUI DE LIBFT
-	// PARSING DANS LE ATOI SUR CHAQUE AV
 	// FAIRE FULL FREE SUR LA LISTE EN CAS ERREUR OU FIN PROG
-	// FAIRE LE FLOAT DU RETOUR DISORDER DU BENCH
-	// FAIRE LE BENCH
 	// OPTI LES FONCTIONS
 	// CLEAN LES FICHIERS + DIR
 	t_config	config;
@@ -80,7 +101,7 @@ int	main(int ac, char **av)
 	if (!stacka)
 		return (0);
 	m_printf(1, "\nDISORDER = %f\n", compute_disorder(stacka));
-
+	config.disorder = compute_disorder(stacka);
 	tmp = stacka;
 	m_printf(1, "\n=== AFFICHAGE STACKA ===");
 	while (tmp)
@@ -94,15 +115,18 @@ int	main(int ac, char **av)
 		m_printf(1, "\n\n");
 		tmp = tmp->next;
 	}
+	//SUR ERREUR DE PARSING DANS ATOI / LSTCREATOR / SPLIT - IL FAUDRAIT EXIT AVEC UNE FONCTION FREE
 	tmp = stacka;
 	if (!m_lstduplicata_checker(tmp))
 	{
-		m_printf(1, "Il y a des duplicatas.");
-		m_printf(1, "leaks car pas de free.");
+		m_printf(1, "Il y a des duplicatas.\n");
+		m_printf(1, "leaks car pas de free.\n");
 		return (0);
 	}
-	m_printf(1, "Il n'y a pas de duplicatas.");
+	m_printf(1, "Il n'y a pas de duplicatas.\n");
 	tmp = stacka;
+	if (config.bench == TRUE)
+		bench_exe(&config);
 	while (stacka)
 	{
 		tmp = stacka;
