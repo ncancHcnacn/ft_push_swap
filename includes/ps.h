@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 10:11:15 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 11:50:24 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -74,7 +74,7 @@ int		m_atoi(const char *str);
 t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
 t_list	*m_lstcreator(char **av);
-int		m_lstsize(t_list *lst);
+int		m_lstduplicata_checker(t_list *lst);
 //PRINT_UTILS
 void	pstr(const char *str, int fd);
 void	pint(int nbr, int fd);

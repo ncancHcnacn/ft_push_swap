@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/05 18:59:06 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 12:04:16 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,17 +46,26 @@ void	m_lstadd_back(t_list **lst, t_list *new)
 	return ;
 }
 
-int	m_lstsize(t_list *lst)
+int		m_lstduplicata_checker(t_list *lst)
 {
-	int	i;
+	t_list	*i;
+	t_list	*j;
 
-	i = 0;
-	while (lst)
+	if (!lst)
+		return (0);
+	i = lst;
+	while (i)
 	{
-		i++;
-		lst = lst->next;
+		j = i->next;
+		while (j)
+		{
+			if (j->value == i->value)
+				return (0);
+			j = j->next;
+		}
+		i = i->next;
 	}
-	return (i);
+	return (1);
 }
 
 t_list	*m_lstcreator(char **av)

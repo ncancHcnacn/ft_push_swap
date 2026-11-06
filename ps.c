@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 11:29:48 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 12:05:33 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,8 +94,15 @@ int	main(int ac, char **av)
 		m_printf(1, "\n\n");
 		tmp = tmp->next;
 	}
-
-	//FREEEEEEEE
+	tmp = stacka;
+	if (!m_lstduplicata_checker(tmp))
+	{
+		m_printf(1, "Il y a des duplicatas.");
+		m_printf(1, "leaks car pas de free.");
+		return (0);
+	}
+	m_printf(1, "Il n'y a pas de duplicatas.");
+	tmp = stacka;
 	while (stacka)
 	{
 		tmp = stacka;
