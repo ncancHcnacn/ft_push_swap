@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:03:50 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 15:04:12 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:21:28 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,6 @@ int	flags_checker(const char *flag)
 
 void	flags_getter(int ac, char **av, t_config *config)
 {
-	config->starting_index = 1;
-	config->bench = FALSE;
-	config->method = "--adaptative";
 	while (config->starting_index < ac)
 	{
 		if (!m_strcmp(av[config->starting_index], "--bench"))

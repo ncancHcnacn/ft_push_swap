@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 15:25:07 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:26:50 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,15 +20,17 @@ int	main(int ac, char **av)
 	// CLEAN LES FICHIERS + DIR
 	t_config	config;
 	t_list		*stacka;
+	t_list		*stackb;
 	t_list		*tmp;
 
+	config_init(&config);
 	flags_getter(ac, av, &config);
 
 	m_printf(1, "=== AFFICHAGE CONFIG ===\n");
 	m_printf(1, "METHOD = %s", config.method);
 	m_printf(1, "\nBENCH = %d", config.bench);
 	m_printf(1, "\nSTARTING INDEX = %d", config.starting_index);
-
+	stackb = NULL;
 	stacka = get_data(&config, av);
 	if (!stacka)
 		return (0);
@@ -47,7 +49,7 @@ int	main(int ac, char **av)
 		m_printf(1, "\n\n");
 		tmp = tmp->next;
 	}
-	sa(stacka);
+	sa(stacka, &config);
 	tmp = stacka;
 	m_printf(1, "\n=== AFFICHAGE STACKA APRES OPERATION===");
 	while (tmp)

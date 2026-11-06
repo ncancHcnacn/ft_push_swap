@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 15:57:08 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:21:58 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -102,11 +102,13 @@ int		m_puthexa(const char format, unsigned long x, int fd);
 int		m_putadr(void *adr, int fd);
 int		m_putfloat(int x, int fd);
 //BENCH
+void	config_init(t_config *config);
 void	bench_exe(t_config *config);
 //OPERATIONS
-void	sa(t_list *stacka);
-void	sb(t_list *stackb);
-void	ss(t_list *stacka, t_list *stackb);
-void	pa(t_list *stacka, t_list *stackb);
-void	pb(t_list *stacka, t_list *stackb);
+void	sa(t_list *stacka, t_config *config);
+void	sb(t_list *stackb, t_config *config);
+void	ss(t_list *stacka, t_list *stackb, t_config *config);
+void	pa(t_list *stacka, t_list *stackb, t_config *config);
+void	pb(t_list *stacka, t_list *stackb, t_config *config);
+// A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
 #endif

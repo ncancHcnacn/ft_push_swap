@@ -6,11 +6,33 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:02:35 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 15:03:14 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:29:04 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/ps.h"
+
+void	config_init(t_config *config)
+{
+	config->starting_index = 1;
+	config->bench = FALSE;
+	config->method = "--adaptative";
+	config->disorder = 0;
+	config->opp_t = 0;
+	config->size = 0;
+	config->sa_t = 0;
+	config->sb_t = 0;
+	config->ss_t = 0;
+	config->pa_t = 0;
+	config->pb_t = 0;
+	config->ra_t = 0;
+	config->rb_t = 0;
+	config->rr_t = 0;
+	config->rra_t = 0;
+	config->rrb_t = 0;
+	config->rrr_t = 0;
+	return ;
+}
 
 void	bench_exe(t_config *config)
 {
