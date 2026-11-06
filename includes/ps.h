@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 15:27:50 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 15:57:08 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -77,6 +77,7 @@ t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
 t_list	*m_lstcreator(char **av);
 int		m_lstduplicata_checker(t_list *lst);
+void	m_lstadd_front(t_list **lst, t_list *new);
 //FLAGS_MANAGER
 int		flags_checker(const char *flag);
 void	flags_getter(int ac, char **av, t_config *config);
@@ -106,4 +107,6 @@ void	bench_exe(t_config *config);
 void	sa(t_list *stacka);
 void	sb(t_list *stackb);
 void	ss(t_list *stacka, t_list *stackb);
+void	pa(t_list *stacka, t_list *stackb);
+void	pb(t_list *stacka, t_list *stackb);
 #endif
