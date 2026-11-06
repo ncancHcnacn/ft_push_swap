@@ -7,7 +7,11 @@
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
 <<<<<<< Updated upstream
+<<<<<<< Updated upstream
 /*   Updated: 2026/11/06 12:04:16 by ncanchel         ###   ########.fr       */
+=======
+/*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
+>>>>>>> Stashed changes
 =======
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 >>>>>>> Stashed changes
