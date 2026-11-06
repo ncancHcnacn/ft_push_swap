@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/04 02:09:13 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/05 19:07:22 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 09:59:38 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,5 +36,5 @@ int	compute_disorder(t_list *stacka)
 	}
 	if (total_pairs == 0)
 		return (0);
-	return ((mistakes * 100) / total_pairs);
+	return ((mistakes * 10000) / total_pairs);
 }

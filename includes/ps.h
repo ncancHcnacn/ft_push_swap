@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/05 18:56:00 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 10:11:15 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,5 +91,14 @@ int		count_words(char *str, char *charset);
 char	*get_words(char *str, char *charset);
 char	**tab_creator_split(char *str, char *charset);
 char	**m_split(char *str, char *charset);
-
+//PRINTF_UTILS
+int		m_printf(int fd, const char *format, ...);
+int		format_exe(int fd, va_list args, const char c);
+int		m_putchar(const char c, int fd);
+int		m_putstr(const char *str, int fd);
+int		m_putnbr(long long x, int fd);
+int		m_putunnbr(unsigned int x, int fd);
+int		m_puthexa(const char format, unsigned long x, int fd);
+int		m_putadr(void *adr, int fd);
+int		m_putfloat(int x, int fd);
 #endif

@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/05 18:55:28 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 11:29:48 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,27 +71,27 @@ int	main(int ac, char **av)
 
 	flags_getter(ac, av, &config);
 
-	printf("=== AFFICHAGE CONFIG ===\n");
-	printf("METHOD = %s", config.method);
-	printf("\nBENCH = %d", config.bench);
-	printf("\nSTARTING INDEX = %d", config.starting_index);
+	m_printf(1, "=== AFFICHAGE CONFIG ===\n");
+	m_printf(1, "METHOD = %s", config.method);
+	m_printf(1, "\nBENCH = %d", config.bench);
+	m_printf(1, "\nSTARTING INDEX = %d", config.starting_index);
 
 	stacka = get_data(&config, av);
 	if (!stacka)
 		return (0);
-	printf("\nDISORDER = %d\n", compute_disorder(stacka));
+	m_printf(1, "\nDISORDER = %f\n", compute_disorder(stacka));
 
 	tmp = stacka;
-	printf("\n=== AFFICHAGE STACKA ===");
+	m_printf(1, "\n=== AFFICHAGE STACKA ===");
 	while (tmp)
 	{
-		printf("\nINDEX = %d\n", tmp->index);
-		printf("VALUE = %d\n", tmp->value);
-		printf("PRIO = %d\n", tmp->priority);
-		printf("NEXT = %p\n", tmp->next);
-		printf("HIM = %p\n", tmp);
-		printf("PREV = %p\n", tmp->prev);
-		printf("\n\n");
+		m_printf(1, "\nINDEX = %d\n", tmp->index);
+		m_printf(1, "VALUE = %d\n", tmp->value);
+		m_printf(1, "PRIO = %d\n", tmp->priority);
+		m_printf(1, "NEXT = %p\n", tmp->next);
+		m_printf(1, "HIM = %p\n", tmp);
+		m_printf(1, "PREV = %p\n", tmp->prev);
+		m_printf(1, "\n\n");
 		tmp = tmp->next;
 	}
 
