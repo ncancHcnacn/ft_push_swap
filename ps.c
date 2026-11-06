@@ -51,9 +51,7 @@ t_list	*get_data(t_config *config, char **av)
 			return (NULL);
 	}
 	else
-	{
 		stacka = m_lstcreator(av + config->starting_index);
-	}
 	return (stacka);
 }
 
@@ -74,20 +72,26 @@ int	main(int ac, char **av)
 	flags_getter(ac, av, &config);
 
 	printf("=== AFFICHAGE CONFIG ===\n");
-	printf("method = %s", config.method);
-	printf("\nbench = %d", config.bench);
-	printf("\nstarting_index = %d", config.starting_index);
+	printf("METHOD = %s", config.method);
+	printf("\nBENCH = %d", config.bench);
+	printf("\nSTARTING INDEX = %d", config.starting_index);
 
 	stacka = get_data(&config, av);
 	if (!stacka)
 		return (0);
-	printf("\ndisorder = %d\n", compute_disorder(stacka));
+	printf("\nDISORDER = %d\n", compute_disorder(stacka));
 
 	tmp = stacka;
 	printf("\n=== AFFICHAGE STACKA ===");
 	while (tmp)
 	{
-		printf("\n%d", tmp->value);
+		printf("\nINDEX = %d\n", tmp->index);
+		printf("VALUE = %d\n", tmp->value);
+		printf("PRIO = %d\n", tmp->priority);
+		printf("NEXT = %p\n", tmp->next);
+		printf("HIM = %p\n", tmp);
+		printf("PREV = %p\n", tmp->prev);
+		printf("\n\n");
 		tmp = tmp->next;
 	}
 	return (0);
