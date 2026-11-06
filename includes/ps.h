@@ -6,7 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
+<<<<<<< Updated upstream
 /*   Updated: 2026/11/06 11:50:24 by ncanchel         ###   ########.fr       */
+=======
+/*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
+>>>>>>> Stashed changes
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,6 +74,7 @@ typedef	struct	s_list
 //BASIC_UTILS
 int		m_strcmp(const char *s1, const char *s2);
 int		m_atoi(const char *str);
+int		m_is_digit(const char	*content);
 //LST_UTILS
 t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);

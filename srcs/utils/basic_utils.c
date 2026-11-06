@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/05 18:59:55 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 11:51:21 by comaheux         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ int	m_strcmp(const char *s1, const char *s2)
 int	m_atoi(const char *str)
 {
 	int	result;
-	int	 sign;
+	int	sign;
 	int	i;
 
 	i = 0;
@@ -46,4 +46,18 @@ int	m_atoi(const char *str)
 		i++;
 	}
 	return (result * sign);
+}
+
+int	m_is_digit(const char	*content)
+{
+	int	x;
+
+	x = 0;
+	while (content[x])
+	{
+		if ((content[x] <= '0') || (content[x] >= '9'))
+			return (0);
+		x++;
+	}
+	return (1);
 }
