@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 13:46:31 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 15:27:50 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -17,7 +17,6 @@
 
 //INCLUDES
 # include <unistd.h>
-# include <stdlib.h>
 # include <stdlib.h>
 # include <stdio.h>
 
@@ -37,7 +36,7 @@
 # ifndef STDERR
 #  define STDERR 2
 # endif
-
+//CONFIG STRUCT
 typedef struct	s_config
 {
 	int		bench;
@@ -58,7 +57,7 @@ typedef struct	s_config
 	int		rrb_t;
 	int		rrr_t;
 }	t_config;
-
+//STACK STRUCT
 typedef	struct	s_list
 {
 	int				value;
@@ -68,7 +67,7 @@ typedef	struct	s_list
 	struct	s_list	*prev;
 }	t_list;
 
-//UTILS
+//PROTOTYPE
 //BASIC_UTILS
 int		m_strcmp(const char *s1, const char *s2);
 int		m_atoi(const char *str);
@@ -78,9 +77,6 @@ t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
 t_list	*m_lstcreator(char **av);
 int		m_lstduplicata_checker(t_list *lst);
-//PRINT_UTILS
-void	pstr(const char *str, int fd);
-void	pint(int nbr, int fd);
 //FLAGS_MANAGER
 int		flags_checker(const char *flag);
 void	flags_getter(int ac, char **av, t_config *config);
@@ -104,4 +100,10 @@ int		m_putunnbr(unsigned int x, int fd);
 int		m_puthexa(const char format, unsigned long x, int fd);
 int		m_putadr(void *adr, int fd);
 int		m_putfloat(int x, int fd);
+//BENCH
+void	bench_exe(t_config *config);
+//OPERATIONS
+void	sa(t_list *stacka);
+void	sb(t_list *stackb);
+void	ss(t_list *stacka, t_list *stackb);
 #endif

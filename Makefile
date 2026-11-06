@@ -6,11 +6,17 @@ CFLAGS = -Wall -Wextra -Werror
 SRC = ps.c \
 	  disorder.c \
 	  srcs/utils/basic_utils.c \
-	  srcs/utils/print_utils.c \
 	  srcs/utils/lst_utils.c \
 	  srcs/utils/split_utils.c \
 	  srcs/utils/printf_utils/m_printf.c \
 	  srcs/utils/printf_utils/printf_utils.c \
+	  srcs/program_manager/bench.c \
+	  srcs/program_manager/args_manager.c \
+	  srcs/operations/swap.c \
+	  srcs/operations/push.c \
+	  srcs/operations/rotate.c \
+	  srcs/operations/reverse_rotate.c \
+
 
 OBJ = $(SRC:.c=.o)
 
