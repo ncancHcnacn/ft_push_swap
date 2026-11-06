@@ -66,13 +66,14 @@ int	main(int ac, char **av)
 	flags_getter(ac, av, &config);
 
 	printf("=== AFFICHAGE CONFIG ===\n");
-	printf("%s", config.method);
+	printf("method = %s", config.method);
 	printf("\nbench = %d", config.bench);
 	printf("\nstarting_index = %d", config.starting_index);
 
 	stacka = get_data(&config, av);
 	if (!stacka)
 		return (0);
+	printf("\ndisorder = %d\n", compute_disorder(stacka));
 
 	tmp = stacka;
 	printf("\n=== AFFICHAGE STACKA ===");

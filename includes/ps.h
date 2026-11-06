@@ -74,6 +74,7 @@ int	m_atoi(const char *str);
 t_list	*m_lstnew(const char *content, int index);
 void	m_lstadd_back(t_list **lst, t_list *new);
 t_list	*m_lstcreator(char **av);
+int		m_lstsize(t_list *lst);
 //PRINT_UTILS
 void	pstr(const char *str, int fd);
 void	pint(int nbr, int fd);
@@ -81,7 +82,7 @@ void	pint(int nbr, int fd);
 int	flags_checker(const char *flag);
 void	flags_getter(int ac, char **av, t_config *config);
 //DISORDER
-int	compute_disorder(int *mat);
+int	compute_disorder(t_list *stacka);
 //STACK_CREATION
 t_list	*get_data(t_config *config, char **av);
 //SPLIT_UTILS

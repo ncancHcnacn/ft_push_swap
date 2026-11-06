@@ -12,40 +12,29 @@
 
 #include "includes/ps.h"
 
-int	compute_disorder(int *mat) //SWITCH EN LST
+int	compute_disorder(t_list *stacka)
 {
 	int	mistakes;
 	int	total_pairs;
-	int	i;
-	int	j;
-	int	size;
+	t_list	*i;
+	t_list	*j;
 
 	mistakes = 0;
 	total_pairs = 0;
-	i = 1;
-	size = mat[0];
-	while (i < size)
+	i = stacka;
+	while (i)
 	{
-		j = i + 1;
-		while (j < size)
+		j = i->next;
+		while (j)
 		{
 			total_pairs++;
-			if (mat[i] > mat[j])
+			if (i->value > j->value)
 				mistakes++;
-			j++;
+			j = j->next;
 		}
-		i++;
+		i = i->next;
 	}
 	if (total_pairs == 0)
 		return (0);
 	return ((mistakes * 100) / total_pairs);
 }
-
-/*
-#include <stdio.h>
-int	main(void)
-{
-	int	mat[11] = {10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 11};
-	printf("\nmat_disorder = %d\n", get_disorder(mat));
-}
-*/
