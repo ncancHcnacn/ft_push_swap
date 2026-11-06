@@ -57,7 +57,7 @@ t_list	*get_data(t_config *config, char **av)
 
 int	main(int ac, char **av)
 {
-
+	// JE RAMENE MON PRINTF AVEC UN FORMAT POUR FLOAT
 	// CHANGER LE SPLIT POUR CELUI DE LIBFT
 	// PARSING DANS LE ATOI SUR CHAQUE AV
 	// FAIRE FULL FREE SUR LA LISTE EN CAS ERREUR OU FIN PROG
@@ -94,5 +94,14 @@ int	main(int ac, char **av)
 		printf("\n\n");
 		tmp = tmp->next;
 	}
+
+	//FREEEEEEEE
+	while (stacka)
+	{
+		tmp = stacka;
+		stacka = stacka->next;
+		free(tmp);
+	}
+	free(stacka);
 	return (0);
 }
