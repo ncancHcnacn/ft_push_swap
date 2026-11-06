@@ -6,13 +6,13 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:21:33 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 16:30:56 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/06 16:46:55 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/ps.h"
 
-void	pa(t_list *stacka, t_list *stackb, t_config *config) //NON TEST
+void	pa(t_list *stacka, t_list *stackb, t_config *config)
 {
 	t_list	*tmp;
 
@@ -26,7 +26,7 @@ void	pa(t_list *stacka, t_list *stackb, t_config *config) //NON TEST
 	 return ;
 }
 
-void	pb(t_list *stacka, t_list *stackb, t_config *config) //NON TEST
+void	pb(t_list *stacka, t_list *stackb, t_config *config)
 {
 	t_list	*tmp;
 
