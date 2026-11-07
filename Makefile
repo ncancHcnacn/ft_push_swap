@@ -16,7 +16,7 @@ SRC = ps.c \
 	  srcs/operations/push.c \
 	  srcs/operations/rotate.c \
 	  srcs/operations/reverse_rotate.c \
-	  srcs/algo/simple/insertion_sort.c \
+	  srcs/algo/simple/selection_sort.c \
 
 
 OBJ = $(SRC:.c=.o)

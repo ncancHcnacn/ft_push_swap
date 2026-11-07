@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 22:37:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 22:53:50 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -121,10 +121,10 @@ void	rr(t_list **stacka, t_list **stackb, t_config *config);
 void	rra(t_list **stacka, t_config *config);
 void	rrb(t_list **stackb, t_config *config);
 void	rrr(t_list **stacka, t_list **stackb, t_config *config);
-//INSERTION SORT
-int		ins_get_size(t_list **stack);
-int		ins_get_lower(t_list **stack);
-int		ins_get_pos(t_list **stack, int min);
-void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config);
+//SELECTION SORT
+int		sel_get_size(t_list **stack);
+int		sel_get_lower(t_list **stack);
+int		sel_get_pos(t_list **stack, int min);
+void	selection_sort(t_list **stacka, t_list **stackb, t_config *config);
 // A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
 #endif
