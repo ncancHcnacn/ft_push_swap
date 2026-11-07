@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 18:52:38 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 22:37:18 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -106,19 +106,25 @@ int		m_putfloat(int x, int fd);
 void	config_init(t_config *config);
 void	bench_exe(t_config *config);
 //OPERATIONS
-void	sa(t_list *stacka, t_config *config);
-void	sb(t_list *stackb, t_config *config);
-void	ss(t_list *stacka, t_list *stackb, t_config *config);
-void	pa(t_list *stacka, t_list *stackb, t_config *config);
-void	pb(t_list *stacka, t_list *stackb, t_config *config);
-void	ra(t_list *stacka, t_config *config);
-void	rb(t_list *stackb, t_config *config);
-void	rr(t_list *stacka, t_list *stackb, t_config *config);
-void	rra(t_list *stacka, t_config *config);
-void	rrb(t_list *stackb, t_config *config);
-void	rrr(t_list *stacka, t_list *stackb, t_config *config);
+void	swap(t_list **stack);
+void	push(t_list **stacka, t_list **stackb);
+void	rotate(t_list **stack);
+void	reverse_rotate(t_list **stack);
+void	sa(t_list **stacka, t_config *config);
+void	sb(t_list **stackb, t_config *config);
+void	ss(t_list **stacka, t_list **stackb, t_config *config);
+void	pa(t_list **stacka, t_list **stackb, t_config *config);
+void	pb(t_list **stacka, t_list **stackb, t_config *config);
+void	ra(t_list **stacka, t_config *config);
+void	rb(t_list **stackb, t_config *config);
+void	rr(t_list **stacka, t_list **stackb, t_config *config);
+void	rra(t_list **stacka, t_config *config);
+void	rrb(t_list **stackb, t_config *config);
+void	rrr(t_list **stacka, t_list **stackb, t_config *config);
 //INSERTION SORT
-int		ins_get_lowest_value(t_list *stacka);
-void	insertion_sort(t_list *stacka, t_list *stackb, t_config *config);
+int		ins_get_size(t_list **stack);
+int		ins_get_lower(t_list **stack);
+int		ins_get_pos(t_list **stack, int min);
+void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config);
 // A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
 #endif

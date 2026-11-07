@@ -6,55 +6,50 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:22:07 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 17:22:36 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 21:52:37 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/ps.h"
 
-t_list	*m_lstlast(t_list *lst)
+void	reverse_rotate(t_list **stack)
 {
-	if (!lst)
-		return (NULL);
-	while (lst->next != NULL)
-		lst = lst->next;
-	return (lst);
+	t_list	*last;
+
+	if (!*stack || !(*stack)->next)
+		return ;
+	last = *stack;
+	while (last->next)
+		last = last->next;
+	last->prev->next = NULL;
+	last->prev = NULL;
+	last->next = *stack;
+	(*stack)->prev = last;
+	*stack = last;
+	return ;
 }
 
-void	rra(t_list *stacka, t_config *config)
+void	rra(t_list **stacka, t_config *config)
 {
-	t_list	*ptr;
-	int		last_value;
-
-	if (!stacka || !stacka->next)
-		return ;
-	  ptr = m_lstlast(stacka);
-	  last_value = ptr->value;
-	while (ptr->prev != NULL)
-	{
-		ptr->value = ptr->prev->value;
-		ptr = ptr->prev;
-	}
-	ptr->value = last_value;
+	reverse_rotate(stacka);
 	config->rra_t += 1;
 	m_printf(STDIN, "rra\n");
 	return ;
 }
 
-void	rrb(t_list *stackb, t_config *config)
+void	rrb(t_list **stackb, t_config *config)
 {
-	rra(stackb, config);
+	reverse_rotate(stackb);
 	config->rrb_t += 1;
 	m_printf(STDIN, "rrb\n");
 	return ;
 }
 
-void	rrr(t_list *stacka, t_list *stackb, t_config *config)
+void	rrr(t_list **stacka, t_list **stackb, t_config *config)
 {
-	rra(stacka, config);
-	rrb(stackb, config);
+	reverse_rotate(stacka);
+	reverse_rotate(stackb);
 	config->rrr_t += 1;
 	m_printf(STDIN, "rrr\n");
 	return ;
-
 }

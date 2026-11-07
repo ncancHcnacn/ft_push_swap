@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 18:43:49 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 21:55:22 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,7 @@ int	main(int ac, char **av)
 		}
 		if (step == 0)
 		{
-			insertion_sort(stacka, stackb, &config);
+			insertion_sort(&stacka, &stackb, &config);
 			//ra(stacka, &config);
 			//ra(stacka, &config);
 		}

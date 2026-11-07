@@ -6,20 +6,34 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 18:52:26 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 22:40:38 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes/ps.h"
 
-int	ins_get_lowest_value(t_list *stacka)
+int	ins_get_size(t_list **stack)
+{
+	t_list *ptr;
+	int		size;
+
+	size = 0;
+	ptr = *stack;
+	while (ptr)
+	{
+		size++;
+		ptr = ptr->next;
+	}
+	return (size);
+}
+
+int	ins_get_lower(t_list **stack)
 {
 	t_list	*ptr;
 	int		min;
 
-	//RAJOUTER DES CAS ERREURS
-	ptr = stacka->next;
-	min = stacka->value;
+	ptr = (*stack)->next;
+	min = (*stack)->value;
 	while (ptr)
 	{
 		if (ptr->value < min)
@@ -29,13 +43,46 @@ int	ins_get_lowest_value(t_list *stacka)
 	return (min);
 }
 
-void	insertion_sort(t_list *stacka, t_list *stackb, t_config *config)
+int	ins_get_pos(t_list **stack, int min)
 {
-	(void)stackb;
-	int	min;
+	t_list *ptr;
+	int	index;
 
-	min = ins_get_lowest_value(stacka);
-	while (stacka->value != min)
-		ra(stacka, config);
+	index = 0;
+	ptr = *stack;
+	while (ptr)
+	{
+		if (ptr->value == min)
+			return (index);
+		index++;
+		ptr = ptr->next;
+	}
+	return (index);
+}
+
+void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
+{
+	int	min;
+	int	size;
+	int	pos;
+
+	if (!*stacka)
+		return ;
+	size = ins_get_size(stacka);
+	while (*stacka)
+	{
+		min = ins_get_lower(stacka);
+		pos = ins_get_pos(stacka, min);
+		if (pos <= (size / 2))
+			while ((*stacka)->value != min)
+				ra(stacka, config);
+		else
+			while ((*stacka)->value != min)
+				rra(stacka, config);
+		pb(stacka, stackb, config);
+		size--;
+	}
+	while (*stackb)
+		pa(stacka, stackb, config);
 	return ;
 }
