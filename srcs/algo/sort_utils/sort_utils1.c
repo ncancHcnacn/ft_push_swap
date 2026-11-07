@@ -1,18 +1,18 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   selection_sort.c                                   :+:      :+:    :+:   */
+/*   sort_utils1.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 22:54:30 by ncanchel         ###   ########.fr       */
+/*   Created: 2026/11/08 00:47:38 by ncanchel          #+#    #+#             */
+/*   Updated: 2026/11/08 00:48:42 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes/ps.h"
 
-int	sel_get_size(t_list **stack)
+int	sort_get_size(t_list **stack)
 {
 	t_list *ptr;
 	int		size;
@@ -27,7 +27,7 @@ int	sel_get_size(t_list **stack)
 	return (size);
 }
 
-int	sel_get_lower(t_list **stack)
+int	sort_get_lower(t_list **stack)
 {
 	t_list	*ptr;
 	int		min;
@@ -43,7 +43,23 @@ int	sel_get_lower(t_list **stack)
 	return (min);
 }
 
-int	sel_get_pos(t_list **stack, int min)
+int	sort_get_higher(t_list **stack)
+{
+	t_list *ptr;
+	int		max;
+
+	ptr = (*stack)->next;
+	max = (*stack)->value;
+	while (ptr)
+	{
+		if (ptr->value > max)
+			max = ptr->value;
+		ptr = ptr->next;
+	}
+	return (max);
+}
+
+int	sort_get_pos(t_list **stack, int min)
 {
 	t_list *ptr;
 	int	index;
@@ -60,29 +76,3 @@ int	sel_get_pos(t_list **stack, int min)
 	return (index);
 }
 
-void	selection_sort(t_list **stacka, t_list **stackb, t_config *config)
-{
-	int	min;
-	int	size;
-	int	pos;
-
-	if (!*stacka)
-		return ;
-	size = sel_get_size(stacka);
-	while (*stacka)
-	{
-		min = sel_get_lower(stacka);
-		pos = sel_get_pos(stacka, min);
-		if (pos <= (size / 2))
-			while ((*stacka)->value != min)
-				ra(stacka, config);
-		else
-			while ((*stacka)->value != min)
-				rra(stacka, config);
-		pb(stacka, stackb, config);
-		size--;
-	}
-	while (*stackb)
-		pa(stacka, stackb, config);
-	return ;
-}

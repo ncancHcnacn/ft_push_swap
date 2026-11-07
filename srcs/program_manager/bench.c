@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:02:35 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 16:48:21 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 00:43:19 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,7 +48,6 @@ void	bench_exe(t_config *config)
 		m_printf(STDERR, "[bench] strategy: Medium / O(n√n)\n");
 	if (!m_strcmp(config->method, "--complex"))
 		m_printf(STDERR, "[bench] strategy: Complex / O(n log n)\n");
-	//FAIRE LE CAS ADAPTATIF PLUS TARD DANS LE CODE
 	m_printf(STDERR, "[bench] total_ops: %d\n", config->opp_t);
 	m_printf(STDERR, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
 			config->sa_t, config->sb_t, config->ss_t, config->pa_t,

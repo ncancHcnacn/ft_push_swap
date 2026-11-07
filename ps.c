@@ -6,12 +6,34 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:05:41 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 00:51:25 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdio.h>
 #include "includes/ps.h"
+
+int	final_main(int ac, char **av)
+{
+	t_config	config;
+	t_list		*stacka;
+	t_list		*stackb;
+
+	if (ac == 1)
+		return (m_printf(STDERR, "Error\n"), 0);
+	flags_getter(ac, av, &config);
+	stackb = NULL;
+	stacka = get_data(&config, av);
+	if (!stacka)
+		return (m_printf(STDERR, "Error\n"), 0);
+	if (!m_lstduplicata_checker(stacka))
+		return (m_printf(STDERR, "Error\n"), 0);
+	// COMPUTE DISORDER --> METHOD SELECTION
+	if (config.bench == TRUE)
+		bench_exe(&config);
+	// FULL FREE
+	return (0);
+}
 
 int	main(int ac, char **av)
 {
@@ -92,7 +114,7 @@ int	main(int ac, char **av)
 		}
 		if (step == 0)
 		{
-			selection_sort(&stacka, &stackb, &config);
+			insertion_sort(&stacka, &stackb, &config);
 		}
 		step++;
 	}
