@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 19:22:36 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:23:11 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -78,6 +78,7 @@ void	m_lstadd_back(t_list **lst, t_list *new);
 t_list	*m_lstcreator(char **av);
 int		m_lstduplicata_checker(t_list *lst);
 void	m_lstadd_front(t_list **lst, t_list *new);
+t_list	*m_lstlast(t_list *lst);
 //FLAGS_MANAGER
 int		flags_checker(const char *flag);
 void	flags_getter(int ac, char **av, t_config *config);
@@ -113,5 +114,8 @@ void	pb(t_list *stacka, t_list *stackb, t_config *config);
 void	ra(t_list *stacka, t_config *config);
 void	rb(t_list *stackb, t_config *config);
 void	rr(t_list *stacka, t_list *stackb, t_config *config);
+void	rra(t_list *stacka, t_config *config);
+void	rrb(t_list *stackb, t_config *config);
+void	rrr(t_list *stacka, t_list *stackb, t_config *config);
 // A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
 #endif

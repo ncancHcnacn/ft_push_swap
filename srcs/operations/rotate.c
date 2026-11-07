@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:21:51 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 19:23:40 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:19:32 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ void	ra(t_list *stacka, t_config *config)
 		return ;
 	first_value = stacka->value;
 	ptr = stacka;
-	while (ptr->next)
+	while (ptr->next != NULL)
 	{
 		ptr->value = ptr->next->value;
 		ptr = ptr->next;

@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 19:24:39 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 17:23:46 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ int	main(int ac, char **av)
 		tmp = tmp->next;
 	}
 	tmp = stacka;
-	ra(stacka, &config);
+	rra(stacka, &config);
 	m_printf(1, "\n=== AFFICHAGE STACKA APRES OPERATION===");
 	while (tmp)
 	{
