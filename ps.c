@@ -6,81 +6,111 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 17:23:46 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/07 18:43:49 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include <stdio.h>
 #include "includes/ps.h"
 
 int	main(int ac, char **av)
 {
-	// CHANGER LE SPLIT POUR CELUI DE LIBFT
-	// FAIRE FULL FREE SUR LA LISTE EN CAS ERREUR OU FIN PROG
-	// OPTI LES FONCTIONS
-	// CLEAN LES FICHIERS + DIR
 	t_config	config;
 	t_list		*stacka;
 	t_list		*stackb;
+	t_list		*cur[2];
 	t_list		*tmp;
+	char		buf[64];
+	char		*titles[2] = {"AVANT OPERATION", "APRES OPERATION"};
+	int			step;
+	int			line;
+	int			side;
 
 	config_init(&config);
 	flags_getter(ac, av, &config);
-
-	m_printf(1, "=== AFFICHAGE CONFIG ===\n");
-	m_printf(1, "METHOD = %s", config.method);
-	m_printf(1, "\nBENCH = %d", config.bench);
-	m_printf(1, "\nSTARTING INDEX = %d", config.starting_index);
 	stackb = NULL;
 	stacka = get_data(&config, av);
 	if (!stacka)
 		return (0);
-	m_printf(1, "\nDISORDER = %f\n", compute_disorder(stacka));
-	config.disorder = compute_disorder(stacka);
-	tmp = stacka;
-	m_printf(1, "\n=== AFFICHAGE STACKA ===");
-	while (tmp)
-	{
-		m_printf(1, "\nINDEX = %d\n", tmp->index);
-		m_printf(1, "VALUE = %d\n", tmp->value);
-		m_printf(1, "PRIO = %d\n", tmp->priority);
-		m_printf(1, "NEXT = %p\n", tmp->next);
-		m_printf(1, "HIM = %p\n", tmp);
-		m_printf(1, "PREV = %p\n", tmp->prev);
-		m_printf(1, "\n\n");
-		tmp = tmp->next;
-	}
-	tmp = stacka;
-	rra(stacka, &config);
-	m_printf(1, "\n=== AFFICHAGE STACKA APRES OPERATION===");
-	while (tmp)
-	{
-		m_printf(1, "\nINDEX = %d\n", tmp->index);
-		m_printf(1, "VALUE = %d\n", tmp->value);
-		m_printf(1, "PRIO = %d\n", tmp->priority);
-		m_printf(1, "NEXT = %p\n", tmp->next);
-		m_printf(1, "HIM = %p\n", tmp);
-		m_printf(1, "PREV = %p\n", tmp->prev);
-		m_printf(1, "\n\n");
-		tmp = tmp->next;
-	}
-	//SUR ERREUR DE PARSING DANS ATOI / LSTCREATOR / SPLIT - IL FAUDRAIT EXIT AVEC UNE FONCTION FREE
-	tmp = stacka;
-	if (!m_lstduplicata_checker(tmp))
+	if (!m_lstduplicata_checker(stacka))
 	{
 		m_printf(1, "Il y a des duplicatas.\n");
-		m_printf(1, "leaks car pas de free.\n");
+		while (stacka)
+		{
+			tmp = stacka->next;
+			free(stacka);
+			stacka = tmp;
+		}
 		return (0);
 	}
-	m_printf(1, "Il n'y a pas de duplicatas.\n");
-	tmp = stacka;
+	config.disorder = compute_disorder(stacka);
+	m_printf(1, "=== AFFICHAGE CONFIG ===\n");
+	m_printf(1, "METHOD = %s\n", config.method);
+	m_printf(1, "BENCH = %d\n", config.bench);
+	m_printf(1, "STARTING INDEX = %d\n", config.starting_index);
+	m_printf(1, "DISORDER = %f\n", config.disorder);
+	step = 0;
+	while (step < 2)
+	{
+		printf("\n=== %s ===\n", titles[step]);
+		printf("%-44s | %s\n", "STACK A", "STACK B");
+		printf("-----------------------------------------------------------------------------------------\n");
+		cur[0] = stacka;
+		cur[1] = stackb;
+		while (cur[0] || cur[1])
+		{
+			line = 0;
+			while (line < 3)
+			{
+				side = 0;
+				while (side < 2)
+				{
+					buf[0] = '\0';
+					if (cur[side] && line == 0)
+						snprintf(buf, 64, "[%3d] val=%-11d prio=%-3d",
+							cur[side]->index, cur[side]->value,
+							cur[side]->priority);
+					else if (cur[side] && line == 1)
+						snprintf(buf, 64, "  me   %p", (void *)cur[side]);
+					else if (cur[side])
+						snprintf(buf, 64, "  prev %-14p next %p",
+							(void *)cur[side]->prev,
+							(void *)cur[side]->next);
+					if (side == 0)
+						printf("%-44s | ", buf);
+					else
+						printf("%s\n", buf);
+					side++;
+				}
+				line++;
+			}
+			printf("\n");
+			if (cur[0])
+				cur[0] = cur[0]->next;
+			if (cur[1])
+				cur[1] = cur[1]->next;
+		}
+		if (step == 0)
+		{
+			insertion_sort(stacka, stackb, &config);
+			//ra(stacka, &config);
+			//ra(stacka, &config);
+		}
+		step++;
+	}
 	if (config.bench == TRUE)
 		bench_exe(&config);
 	while (stacka)
 	{
-		tmp = stacka;
-		stacka = stacka->next;
-		free(tmp);
+		tmp = stacka->next;
+		free(stacka);
+		stacka = tmp;
 	}
-	free(stacka);
+	while (stackb)
+	{
+		tmp = stackb->next;
+		free(stackb);
+		stackb = tmp;
+	}
 	return (0);
 }
