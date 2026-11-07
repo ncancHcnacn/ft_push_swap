@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 23:10:45 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 00:06:50 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,22 +25,6 @@ int	ins_get_size(t_list **stack)
 		ptr = ptr->next;
 	}
 	return (size);
-}
-
-int	ins_get_higher(t_list **stack)
-{
-	t_list	*ptr;
-	int		max;
-
-	ptr = (*stack)->next;
-	max = (*stack)->value;
-	while (ptr)
-	{
-		if (ptr->value > max)
-			max = ptr->value;
-		ptr = ptr->next;
-	}
-	return (max);
 }
 
 int	ins_get_lower(t_list **stack)
