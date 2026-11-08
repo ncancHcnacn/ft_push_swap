@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:48:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 22:16:19 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,3 +76,18 @@ int	sort_get_pos(t_list **stack, int min)
 	return (index);
 }
 
+int	m_sqrt(int nb)
+{
+	int	i;
+
+	if (nb <= 0)
+		return (0);
+	i = 1;
+	while (i * i <= nb)
+	{
+		if (i * i == nb)
+			return (i);
+		i++;
+	}
+	return (i - 1);
+}

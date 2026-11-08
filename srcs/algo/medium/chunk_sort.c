@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 21:46:48 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 22:12:55 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,17 +79,14 @@ static void	ch_move_chunk(int	pos, t_list **stackb, t_config *config)
 
 static void	ch_get_chunk_back(t_list **stacka, t_list **stackb, t_config *config)
 {
-	int	size;
 	int	pos;
 
-	size = sort_get_size(stackb);
 	pos = 0;
 	while (*stackb)
 	{
 		pos = ch_get_higherrank_pos(stackb);
 		ch_move_chunk(pos, stackb, config);
 		pa(stacka, stackb, config);
-		size--;
 	}
 	return ;
 }
@@ -98,12 +95,10 @@ void	chunk_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	min;
 	int	max;
-	int	chunk_nbr;
 	int	chunk_size;
 
 	ch_get_rank(stacka);
-	chunk_size = 10;
-	chunk_nbr = (sort_get_size(stacka) / chunk_size);
+	chunk_size = m_sqrt(sort_get_size(stacka));
 	min = 0;
 	max = chunk_size - 1;
 	while (*stacka)
