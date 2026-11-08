@@ -12,10 +12,40 @@
 
 #include "../../../includes/ps.h"
 
+void	ins_clear_stackb(t_list **stacka, t_list **stackb, t_config *config)
+{
+	int	max;
+
+	if (!*stackb)
+		return ;
+	max = sort_get_higher(stackb);
+	if (sort_get_pos(stackb, max) <= (sort_get_size(stackb) / 2))
+		while ((*stackb)->value != max)
+			rb(stackb, config);
+	else
+		while ((*stackb)->value != max)
+			rrb(stackb, config);
+	while (*stackb)
+		pa(stacka, stackb, config);
+	return ;
+}
+
+int	ins_val_btwn_mn_mx(t_list **stacka)
+{
+	int	min;
+	int	max;
+
+	min = sort_get_lower(stacka);
+	max = sort_get_higher(stacka);
+	if (sort_get_pos(stacka, min) <= sort_get_pos(stacka, max))
+		return (min);
+	else
+		return (max);
+}
 
 void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
-	int	min;
+	int	value;
 	int	size;
 	int	pos;
 
@@ -24,18 +54,23 @@ void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
 	size = sort_get_size(stacka);
 	while (*stacka)
 	{
-		min = sort_get_lower(stacka);
-		pos = sort_get_pos(stacka, min);
+		value = ins_val_btwn_mn_mx(stacka);
+		pos = sort_get_pos(stacka, value);
 		if (pos <= (size / 2))
-			while ((*stacka)->value != min)
+			while ((*stacka)->value != value)
 				ra(stacka, config);
 		else
-			while ((*stacka)->value != min)
+			while ((*stacka)->value != value)
 				rra(stacka, config);
-		pb(stacka, stackb, config);
+		if (value == sort_get_higher(stacka))
+		{
+			pb(stacka, stackb, config);
+			rb(stackb, config);
+		}
+		else
+			pb(stacka, stackb, config);
 		size--;
 	}
-	while (*stackb)
-		pa(stacka, stackb, config);
+	ins_clear_stackb(stacka, stackb, config);
 	return ;
 }

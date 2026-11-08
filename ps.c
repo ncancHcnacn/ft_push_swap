@@ -11,8 +11,8 @@
 /* ************************************************************************** */
 
 #include "includes/ps.h"
-
-int main(int ac, char **av)
+/*
+int final_main(int ac, char **av)
 {
 	t_config	config;
 	t_list		*stacka;
@@ -34,7 +34,8 @@ int main(int ac, char **av)
 	// FULL FREE
 	return (0);
 }
-/*
+*/
+
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -48,7 +49,6 @@ int	main(int ac, char **av)
 	int			line;
 	int			side;
 
-	config_init(&config);
 	flags_getter(ac, av, &config);
 	stackb = NULL;
 	stacka = get_data(&config, av);
@@ -134,4 +134,3 @@ int	main(int ac, char **av)
 	}
 	return (0);
 }
-*/
