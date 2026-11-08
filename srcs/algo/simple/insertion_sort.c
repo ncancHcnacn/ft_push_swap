@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:49:13 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 20:18:21 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,7 +65,7 @@ void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
 		if (value == sort_get_higher(stacka))
 		{
 			pb(stacka, stackb, config);
-			rb(stackb, config);
+			rr(stacka, stackb, config);
 		}
 		else
 			pb(stacka, stackb, config);
