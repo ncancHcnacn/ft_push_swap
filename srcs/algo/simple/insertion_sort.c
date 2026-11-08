@@ -12,7 +12,7 @@
 
 #include "../../../includes/ps.h"
 
-void	ins_clear_stackb(t_list **stacka, t_list **stackb, t_config *config)
+static void	ins_clear_stackb(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	max;
 
@@ -30,7 +30,7 @@ void	ins_clear_stackb(t_list **stacka, t_list **stackb, t_config *config)
 	return ;
 }
 
-int	ins_val_btwn_mn_mx(t_list **stacka)
+static int	ins_val_btwn_mn_mx(t_list **stacka)
 {
 	int	min;
 	int	max;
