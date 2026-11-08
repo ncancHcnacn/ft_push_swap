@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 22:12:55 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:10:34 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,9 @@
 
 static void	ch_get_rank(t_list **stack)
 {
-	int	k;
+	int		k;
 	t_list	*i;
-    t_list	*j;
+	t_list	*j;
 
 	i = *stack;
 	while (i)
@@ -37,7 +37,7 @@ static void	ch_get_rank(t_list **stack)
 
 static	int	ch_get_higherrank_pos(t_list **stackb)
 {
-	t_list *ptr;
+	t_list	*ptr;
 	int		higher_rank;
 	int		pos;
 
@@ -52,7 +52,7 @@ static	int	ch_get_higherrank_pos(t_list **stackb)
 	return (pos);
 }
 
-static void	ch_move_chunk(int	pos, t_list **stackb, t_config *config)
+static void	ch_move_chunk(int pos, t_list **stackb, t_config *config)
 {
 	int	x_rotate;
 
@@ -77,7 +77,7 @@ static void	ch_move_chunk(int	pos, t_list **stackb, t_config *config)
 	return ;
 }
 
-static void	ch_get_chunk_back(t_list **stacka, t_list **stackb, t_config *config)
+static void	ch_get_chunk_back(t_list **stacka, t_list **stackb, t_config *cfg)
 {
 	int	pos;
 
@@ -85,8 +85,8 @@ static void	ch_get_chunk_back(t_list **stacka, t_list **stackb, t_config *config
 	while (*stackb)
 	{
 		pos = ch_get_higherrank_pos(stackb);
-		ch_move_chunk(pos, stackb, config);
-		pa(stacka, stackb, config);
+		ch_move_chunk(pos, stackb, cfg);
+		pa(stacka, stackb, cfg);
 	}
 	return ;
 }

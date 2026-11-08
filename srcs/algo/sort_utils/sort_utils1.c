@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 22:16:19 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:08:25 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	sort_get_size(t_list **stack)
 {
-	t_list *ptr;
+	t_list	*ptr;
 	int		size;
 
 	size = 0;
@@ -45,7 +45,7 @@ int	sort_get_lower(t_list **stack)
 
 int	sort_get_higher(t_list **stack)
 {
-	t_list *ptr;
+	t_list	*ptr;
 	int		max;
 
 	ptr = (*stack)->next;
@@ -61,8 +61,8 @@ int	sort_get_higher(t_list **stack)
 
 int	sort_get_pos(t_list **stack, int min)
 {
-	t_list *ptr;
-	int	index;
+	t_list	*ptr;
+	int		index;
 
 	index = 0;
 	ptr = *stack;

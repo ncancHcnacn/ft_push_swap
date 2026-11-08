@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/24 12:55:09 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 11:27:14 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:00:15 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,8 +15,8 @@
 
 int	m_putchar(const char c, int fd)
 {
-		write(fd, &c, 1);
-		return (1);
+	write(fd, &c, 1);
+	return (1);
 }
 
 int	m_putfloat(int x, int fd)

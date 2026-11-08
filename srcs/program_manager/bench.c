@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:02:35 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:43:19 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 22:59:41 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,10 +28,10 @@ void	bench_exe(t_config *config)
 		m_printf(STDERR, "[bench] strategy: Complex / O(n log n)\n");
 	m_printf(STDERR, "[bench] total_ops: %d\n", config->opp_t);
 	m_printf(STDERR, "[bench] sa:  %d  sb:  %d  ss:  %d  pa:  %d  pb:  %d\n",
-			config->sa_t, config->sb_t, config->ss_t, config->pa_t,
-			config->pb_t);
+		config->sa_t, config->sb_t, config->ss_t, config->pa_t,
+		config->pb_t);
 	m_printf(STDERR, "[bench] ra:  %d  rb  %d  rr:  %d  rra:  %d",
-			config->ra_t, config->rb_t, config->rr_t, config->rra_t);
+		config->ra_t, config->rb_t, config->rr_t, config->rra_t);
 	m_printf(STDERR, "  rrb:  %d  rrr:  %d\n", config->rrb_t, config->rrr_t);
 	return ;
 }

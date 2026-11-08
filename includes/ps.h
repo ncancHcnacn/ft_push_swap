@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 22:04:55 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:12:35 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -38,7 +38,7 @@
 #  define STDERR 2
 # endif
 //CONFIG STRUCT
-typedef struct	s_config
+typedef struct s_config
 {
 	int		bench;
 	char	*method;
@@ -59,14 +59,14 @@ typedef struct	s_config
 	int		rrr_t;
 }	t_config;
 //STACK STRUCT
-typedef	struct	s_list
+typedef struct s_list
 {
 	int				value;
 	int				index;
 	int				priority;
 	int				rank;
-	struct	s_list	*next;
-	struct	s_list	*prev;
+	struct s_list	*next;
+	struct s_list	*prev;
 }	t_list;
 
 //PROTOTYPE

@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/06 14:43:54 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:01:42 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ int	m_is_digit(const char	*content)
 	while (content[i])
 	{
 		if ((content[i] < '0' || (content[i] > '9')) && content[i] != ' ')
-			return (0); //FAUT FULL FREE BUG ICI SI PAS DE 0 DANS LA CHAINE
+			return (0);
 		i++;
 	}
 	return (1);
