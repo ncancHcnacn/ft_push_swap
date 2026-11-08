@@ -10,7 +10,7 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../../../includes/ps.h"
+#include "m_printf.h"
 
 int	m_putstr(const char *str, int fd)
 {

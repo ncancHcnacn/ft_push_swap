@@ -12,94 +12,93 @@
 
 #include "../../includes/ps.h"
 
-int	is_sep(char c, char *charset)
+static int      count_words(char const *s, char c)
 {
-	int	i;
+        int     i;
+        int     nbr_word;
 
-	i = 0;
-	while (charset[i] != '\0')
-	{
-		if (c == charset[i])
-			return (1);
-		i++;
-	}
-	return (0);
+        i = 0;
+        nbr_word = 0;
+        while (s[i])
+        {
+                while (s[i] == c && s[i])
+                        i++;
+                if (s[i] != c && s[i])
+                        nbr_word++;
+                while (s[i] != c && s[i])
+                        i++;
+        }
+        return (nbr_word);
 }
 
-int	count_words(char *str, char *charset)
+static void     full_free(char **tab, int index)
 {
-	int	i;
-	int	count;
+        int     i;
 
-	i = 0;
-	count = 0;
-	while (str[i])
-	{
-		while (str[i] && (is_sep(str[i], charset)))
-			i++;
-		if (str[i] && (!(is_sep(str[i], charset))))
-			count++;
-		while (str[i] && (!(is_sep(str[i], charset))))
-			i++;
-	}
-	return (count);
+        i = 0;
+        while (i <= index)
+                free(tab[i++]);
+        free(tab);
+        return ;
 }
 
-char	*get_word(char *str, char *charset)
+static char     *get_words(char const *s, char c)
 {
-	int		len;
-	int		i;
-	char	*word;
+        char    *word;
+        int             i;
+        int             w_len;
 
-	len = 0;
-	while (str[len] && (!is_sep(str[len], charset)))
-		len++;
-	word = malloc((len * sizeof(char)) + 1);
-	if (!word)
-		return (NULL);
-	i = 0;
-	while (i < len)
-	{
-		word[i] = str[i];
-		i++;
-	}
-	word[i] = '\0';
-	return (word);
+        i = 0;
+        w_len = 0;
+        while (s[w_len] != c && s[w_len])
+                w_len++;
+        word = malloc(sizeof(char) * (w_len + 1));
+        if (!word)
+                return (NULL);
+        while (i < w_len)
+        {
+                word[i] = s[i];
+                i++;
+        }
+        word[i] = '\0';
+        return (word);
 }
 
-char	**tab_creator_split(char *str, char *charset)
+static char     **splitter(char const *s, char c, char **tab, int tab_size)
 {
-	int		tab_size;
-	char	**tab;
+        int     i;
 
-	tab_size = count_words(str, charset);
-	tab = malloc((tab_size + 1) * sizeof(char *));
-	if (!tab)
-		return (NULL);
-	return (tab);
+        i = 0;
+        while (i < tab_size)
+        {
+                if (*s)
+                {
+                        while (*s == c)
+                                s++;
+                        tab[i] = get_words(s, c);
+                        if (!tab[i])
+                        {
+                                full_free(tab, i);
+                                return (NULL);
+                        }
+                        while (*s != c && *s)
+                                s++;
+                }
+                i++;
+        }
+        tab[i] = NULL;
+        return (tab);
 }
 
-char	**m_split(char *str, char *charset)
+char    **m_split(char const *s, char c)
 {
-	int		i;
-	char	**tab;
+        char    **split;
+        int             tab_size;
 
-	tab = tab_creator_split(str, charset);
-	i = 0;
-	while (*str)
-	{
-		while (*str && is_sep(*str, charset))
-			str++;
-		if (*str)
-		{
-			tab[i] = get_word(str, charset);
-			if (!tab)
-				return (NULL);
-			while (*str && (!is_sep(*str, charset)))
-				str++;
-			i++;
-		}
-	}
-	tab[i] = NULL;
-	return (tab);
+        tab_size = count_words(s, c);
+        split = malloc(sizeof(char *) * (tab_size + 1));
+        if (!split)
+                return (NULL);
+        split = splitter(s, c, split, tab_size);
+        return (split);
 }

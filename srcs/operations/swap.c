@@ -12,7 +12,7 @@
 
 #include "../../includes/ps.h"
 
-void	swap(t_list **stacka)
+static	void	swap(t_list **stacka)
 {
 	int	tmp;
 

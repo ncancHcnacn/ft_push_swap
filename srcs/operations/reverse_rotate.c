@@ -12,7 +12,7 @@
 
 #include "../../includes/ps.h"
 
-void	reverse_rotate(t_list **stack)
+static	void	reverse_rotate(t_list **stack)
 {
 	t_list	*last;
 

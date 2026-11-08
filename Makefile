@@ -4,7 +4,6 @@ CC = cc
 CFLAGS = -Wall -Wextra -Werror
 
 SRC = ps.c \
-	  disorder.c \
 	  srcs/utils/basic_utils.c \
 	  srcs/utils/lst_utils.c \
 	  srcs/utils/split_utils.c \
@@ -12,6 +11,7 @@ SRC = ps.c \
 	  srcs/utils/printf_utils/printf_utils.c \
 	  srcs/program_manager/bench.c \
 	  srcs/program_manager/args_manager.c \
+	  srcs/program_manager/method_selection.c \
 	  srcs/operations/swap.c \
 	  srcs/operations/push.c \
 	  srcs/operations/rotate.c \

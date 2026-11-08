@@ -12,7 +12,7 @@
 
 #include "../../includes/ps.h"
 
-void	push(t_list **stacka, t_list **stackb)
+static 	void	push(t_list **stacka, t_list **stackb)
 {
 	t_list	*tmp;
 

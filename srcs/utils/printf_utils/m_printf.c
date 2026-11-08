@@ -11,6 +11,7 @@
 /* ************************************************************************** */
 
 #include "../../../includes/ps.h"
+#include "m_printf.h"
 
 int	m_putchar(const char c, int fd)
 {
@@ -37,7 +38,7 @@ int	m_putfloat(int x, int fd)
 	return (i);
 }
 
-int	format_exe(int fd, va_list args, const char c)
+static	int	format_exe(int fd, va_list args, const char c)
 {
 	if (c == 'c')
 		return (m_putchar(va_arg(args, int), fd));
@@ -58,7 +59,7 @@ int	format_exe(int fd, va_list args, const char c)
 	return (0);
 }
 
-	int	m_printf(int fd, const char *format, ...)
+int	m_printf(int fd, const char *format, ...)
 {
 	va_list	args;
 	int		len;

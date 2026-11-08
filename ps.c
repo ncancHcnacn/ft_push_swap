@@ -10,10 +10,9 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
 #include "includes/ps.h"
 
-int	final_main(int ac, char **av)
+int main(int ac, char **av)
 {
 	t_config	config;
 	t_list		*stacka;
@@ -28,13 +27,14 @@ int	final_main(int ac, char **av)
 		return (m_printf(STDERR, "Error\n"), 0);
 	if (!m_lstduplicata_checker(stacka))
 		return (m_printf(STDERR, "Error\n"), 0);
-	// COMPUTE DISORDER --> METHOD SELECTION
+	// DUPLICATA CHECK + COMPUTE DISORDER --> METHOD SELECTION
+	insertion_sort(&stacka, &stackb, &config);
 	if (config.bench == TRUE)
 		bench_exe(&config);
 	// FULL FREE
 	return (0);
 }
-
+/*
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -134,3 +134,4 @@ int	main(int ac, char **av)
 	}
 	return (0);
 }
+*/

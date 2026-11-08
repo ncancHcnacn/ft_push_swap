@@ -12,6 +12,7 @@
 
 #include "../../../includes/ps.h"
 
+
 void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	min;

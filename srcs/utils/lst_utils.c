@@ -14,7 +14,7 @@
 
 #include "../../includes/ps.h"
 
-t_list	*m_lstnew(const char *content, int index)
+static t_list	*m_lstnew(const char *content, int index)
 {
 	t_list	*new_node;
 
@@ -31,14 +31,7 @@ t_list	*m_lstnew(const char *content, int index)
 	return (new_node);
 }
 
-void	m_lstadd_front(t_list **lst, t_list *new)
-{
-	new->next = *lst;
-	*lst = new;
-	return ;
-}
-
-void	m_lstadd_back(t_list **lst, t_list *new)
+static void	m_lstadd_back(t_list **lst, t_list *new)
 {
 	t_list	*ptr;
 
@@ -55,28 +48,6 @@ void	m_lstadd_back(t_list **lst, t_list *new)
 	ptr->next = new;
 	new->prev = ptr;
 	return ;
-}
-
-int		m_lstduplicata_checker(t_list *lst)
-{
-	t_list	*i;
-	t_list	*j;
-
-	if (!lst)
-		return (0);
-	i = lst;
-	while (i)
-	{
-		j = i->next;
-		while (j)
-		{
-			if (j->value == i->value)
-				return (0);
-			j = j->next;
-		}
-		i = i->next;
-	}
-	return (1);
 }
 
 t_list	*m_lstcreator(char **av)
