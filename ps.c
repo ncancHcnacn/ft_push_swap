@@ -6,13 +6,13 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 21:49:52 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:49:13 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/ps.h"
-/*
-int final_main(int ac, char **av)
+
+int main(int ac, char **av)
 {
 	t_config	config;
 	t_list		*stacka;
@@ -27,14 +27,15 @@ int final_main(int ac, char **av)
 		return (m_printf(STDERR, "Error\n"), 0);
 	if (!m_lstduplicata_checker(stacka))
 		return (m_printf(STDERR, "Error\n"), 0);
-	// DUPLICATA CHECK + COMPUTE DISORDER --> METHOD SELECTION
-	insertion_sort(&stacka, &stackb, &config);
+	method_manager(&stacka, &stackb, &config);
 	if (config.bench == TRUE)
 		bench_exe(&config);
-	// FULL FREE
+	free(stacka);
+	free(stackb);
 	return (0);
 }
-*/
+
+/*
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -136,3 +137,4 @@ int	main(int ac, char **av)
 	}
 	return (0);
 }
+*/

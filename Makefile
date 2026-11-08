@@ -16,8 +16,8 @@ SRC = ps.c \
 	  srcs/operations/push.c \
 	  srcs/operations/rotate.c \
 	  srcs/operations/reverse_rotate.c \
-	  srcs/algo/simple/insertion_sort.c \
-	  srcs/algo/medium/chunk_sort.c \
+	  srcs/algo/simple/simple_sort.c \
+	  srcs/algo/medium/medium_sort.c \
 	  srcs/algo/sort_utils/sort_utils1.c \
 
 

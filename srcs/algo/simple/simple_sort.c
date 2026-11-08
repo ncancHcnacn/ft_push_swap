@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:08:59 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:41:47 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,7 +43,7 @@ static int	ins_val_btwn_mn_mx(t_list **stacka)
 		return (max);
 }
 
-void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config)
+void	simple_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	value;
 	int	size;

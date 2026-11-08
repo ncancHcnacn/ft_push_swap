@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   chunk_sort.c                                       :+:      :+:    :+:   */
+/*   medium_sort.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:10:34 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 23:42:20 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -91,7 +91,7 @@ static void	ch_get_chunk_back(t_list **stacka, t_list **stackb, t_config *cfg)
 	return ;
 }
 
-void	chunk_sort(t_list **stacka, t_list **stackb, t_config *config)
+void	medium_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	min;
 	int	max;
