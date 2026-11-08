@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:49:13 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 00:15:40 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -24,14 +24,13 @@ int main(int ac, char **av)
 	stackb = NULL;
 	stacka = get_data(&config, av);
 	if (!stacka)
-		return (m_printf(STDERR, "Error\n"), 0);
+		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 0);
 	if (!m_lstduplicata_checker(stacka))
-		return (m_printf(STDERR, "Error\n"), 0);
+		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 0);
 	method_manager(&stacka, &stackb, &config);
 	if (config.bench == TRUE)
 		bench_exe(&config);
-	free(stacka);
-	free(stackb);
+	free_stacks(stacka, stackb);
 	return (0);
 }
 

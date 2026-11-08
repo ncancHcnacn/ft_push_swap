@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:48:19 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 00:08:34 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,7 @@ static void	adaptative_sort(t_list **a, t_list **b, t_config *cfg)
 		simple_sort(a, b, cfg);
 		return ;
 	}
-	if (cfg->disorder <= 2000 && cfg->disorder < 5000)
+	if (cfg->disorder >= 2000 && cfg->disorder < 5000)
 	{
 		cfg->method = "--medium";
 		medium_sort(a, b, cfg);

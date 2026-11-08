@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:40:21 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 00:12:18 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -91,6 +91,8 @@ char	**m_split(char const *s, const char c);
 int		m_printf(int fd, const char *format, ...);
 //BENCH
 void	bench_exe(t_config *config);
+//FREE
+void	free_stacks(t_list *a, t_list *b);
 //OPERATIONS
 void	sa(t_list **stacka, t_config *config);
 void	sb(t_list **stackb, t_config *config);
