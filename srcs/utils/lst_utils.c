@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 17:40:44 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 20:44:12 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -25,6 +25,7 @@ static t_list	*m_lstnew(const char *content, int index)
 	new_node->prev = NULL;
 	new_node->priority = 0;
 	new_node->index = index;
+	new_node->rank = 0;
 	if (!m_is_digit(content))
 		return (NULL);
 	new_node->value = m_atoi(content);

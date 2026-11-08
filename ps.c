@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:51:25 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 21:49:52 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,6 @@ int final_main(int ac, char **av)
 	return (0);
 }
 */
-
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -89,9 +88,11 @@ int	main(int ac, char **av)
 				{
 					buf[0] = '\0';
 					if (cur[side] && line == 0)
-						snprintf(buf, 64, "[%3d] val=%-11d prio=%-3d",
+						snprintf(buf, 64, "[%3d] val=%-11d "
+							"prio=%-3d rank=%-3d",
 							cur[side]->index, cur[side]->value,
-							cur[side]->priority);
+							cur[side]->priority,
+							cur[side]->rank);
 					else if (cur[side] && line == 1)
 						snprintf(buf, 64, "  me   %p", (void *)cur[side]);
 					else if (cur[side])
@@ -114,10 +115,11 @@ int	main(int ac, char **av)
 		}
 		if (step == 0)
 		{
-			insertion_sort(&stacka, &stackb, &config);
+			chunk_sort(&stacka, &stackb, &config);
 		}
 		step++;
 	}
+	m_printf(STDOUT, "\nDISORDER RESULTAT = %f\n", compute_disorder(stacka));
 	if (config.bench == TRUE)
 		bench_exe(&config);
 	while (stacka)

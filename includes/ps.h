@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 00:50:20 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/08 21:14:30 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -64,6 +64,7 @@ typedef	struct	s_list
 	int				value;
 	int				index;
 	int				priority;
+	int				rank;
 	struct	s_list	*next;
 	struct	s_list	*prev;
 }	t_list;
@@ -106,5 +107,6 @@ int		sort_get_lower(t_list **stack);
 int		sort_get_higher(t_list **stack);
 int		sort_get_pos(t_list **stack, int min);
 void	insertion_sort(t_list **stacka, t_list **stackb, t_config *config);
+void	chunk_sort(t_list **stacka, t_list **stackb, t_config *config);
 // A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
 #endif
