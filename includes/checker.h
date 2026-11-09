@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:57:05 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:36:12 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 20:32:21 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,8 @@ int		m_strcmp(const char *s1, const char *s2);
 long	m_atoi(const char *str);
 int		m_is_digit(const char *content);
 void	free_stacks(t_list *stacka, t_list *stackb);
+long	compute_disorder(t_list *stack);
+int		m_lstduplicata_checker(t_list *lst);
 //STACK CREATION
 t_list	*m_lstcreator(char **av);
 t_list	*get_data(char **av);
