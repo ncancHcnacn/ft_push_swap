@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:18:01 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:41:33 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -113,5 +113,5 @@ int		sort_get_pos(t_list **stack, int min);
 int		m_sqrt(int nb);
 void	simple_sort(t_list **stacka, t_list **stackb, t_config *config);
 void	medium_sort(t_list **stacka, t_list **stackb, t_config *config);
-// A VOIR COMMENT FAIRE POUR LE ROTATE / REVERSE ROTATE
+void	complex_sort(t_list **stacka, t_list **stackb, t_config *config);
 #endif

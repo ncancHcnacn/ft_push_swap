@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/08 23:01:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:38:12 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ int	m_atoi(const char *str)
 	{
 		if (str[i] == '-')
 			sign *= -1;
+		i++;
 	}
 	while (str[i] >= '0' && str[i] <= '9')
 	{
@@ -47,15 +48,20 @@ int	m_atoi(const char *str)
 	}
 	return (result * sign);
 }
-
-int	m_is_digit(const char	*content)
+int	m_is_digit(const char *content)
 {
 	int	i;
 
 	i = 0;
+	if (!content || !content[0])
+		return (0);
+	if (content[i] == '-' || content[i] == '+')
+		i++;
+	if (!content[i])
+		return (0);
 	while (content[i])
 	{
-		if ((content[i] < '0' || (content[i] > '9')) && content[i] != ' ')
+		if (content[i] < '0' || content[i] > '9')
 			return (0);
 		i++;
 	}

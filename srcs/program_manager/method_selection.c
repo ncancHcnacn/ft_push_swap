@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:28:26 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:40:58 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,12 +75,12 @@ static void	adaptative_sort(t_list **a, t_list **b, t_config *cfg)
 			medium_sort(a, b, cfg);
 			return ;
 		}
-//		if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
-//		{
-//			cfg->method = "--complex";
-//			complex_sort(a, b, cfg);
-//			return ;
-//		}
+		if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
+		{
+			cfg->method = "--complex";
+			complex_sort(a, b, cfg);
+			return ;
+		}
 		return ;
 }
 
@@ -99,11 +99,11 @@ void	method_selection(t_list **a, t_list **b, t_config *cfg)
 		medium_sort(a, b, cfg);
 		return ;
 	}
-//	if (!m_strcmp(cfg->method, "--complex"))
-//	{
-//		complex_sort(a, b, cfg);
-//		return ;
-//	}
+	if (!m_strcmp(cfg->method, "--complex"))
+	{
+		complex_sort(a, b, cfg);
+		return ;
+	}
 	else
 	{
 		adaptative_sort(a, b, cfg);
