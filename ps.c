@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:51:02 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 02:03:42 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,7 +25,7 @@ int	main(int ac, char **av)
 	if (!stacka)
 		return (m_printf(STDERR, "Error\n"), 0);
 	if (!m_lstduplicata_checker(stacka))
-		return (m_printf(STDERR, "Error\n"), 0);
+		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 0);
 	method_selection(&stacka, &stackb, &config);
 	if (config.bench == TRUE)
 		bench_exe(&config);

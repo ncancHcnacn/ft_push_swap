@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:03:50 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:06:07 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 02:02:21 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,12 +76,17 @@ void	flags_getter(int ac, char **av, t_config *config)
 t_list	*get_data(t_config *config, char **av)
 {
 	t_list	*stacka;
+	char	**tab;
 
 	if (!av[config->starting_index])
 		return (NULL);
 	if (av[config->starting_index + 1] == NULL)
 	{
-		stacka = m_lstcreator(m_split(av[config->starting_index], ' '));
+		tab = m_split(av[config->starting_index], ' ');
+		if (!tab)
+			return (NULL);
+		stacka = m_lstcreator(tab);
+		m_free_split(tab);
 		if (!stacka)
 			return (NULL);
 	}
