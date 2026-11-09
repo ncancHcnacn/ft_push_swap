@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 03:23:08 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 03:26:36 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,6 +60,7 @@ long	m_atoi(const char *str)
 	}
 	return (result * sign);
 }
+
 int	m_is_digit(const char *content)
 {
 	int	i;

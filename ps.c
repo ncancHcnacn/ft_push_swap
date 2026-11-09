@@ -6,11 +6,12 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 02:03:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 03:27:53 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/ps.h"
+
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -73,7 +74,7 @@ int	main(int ac, char **av)
 	{
 		printf("\n=== %s ===\n", titles[step]);
 		printf("%-44s | %s\n", "STACK A", "STACK B");
-		printf("-----------------------------------------------------------------------------------------\n");
+		printf("---------------------------------------------------------\n");
 		cur[0] = stacka;
 		cur[1] = stackb;
 		while (cur[0] || cur[1])

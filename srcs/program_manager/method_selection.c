@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 03:07:42 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 03:29:17 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,25 +63,25 @@ int	m_lstduplicata_checker(t_list *lst)
 
 static void	adaptive_sort(t_list **a, t_list **b, t_config *cfg)
 {
-		if (cfg->disorder >= 0 && cfg->disorder < 2000)
-		{
-			cfg->method = "--simple";
-			simple_sort(a, b, cfg);
-			return ;
-		}
-		if (cfg->disorder >= 2000 && cfg->disorder < 5000)
-		{
-			cfg->method = "--medium";
-			medium_sort(a, b, cfg);
-			return ;
-		}
-		if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
-		{
-			cfg->method = "--complex";
-			medium_sort(a, b, cfg);
-			return ;
-		}
+	if (cfg->disorder >= 0 && cfg->disorder < 2000)
+	{
+		cfg->method = "--simple";
+		simple_sort(a, b, cfg);
 		return ;
+	}
+	if (cfg->disorder >= 2000 && cfg->disorder < 5000)
+	{
+		cfg->method = "--medium";
+		medium_sort(a, b, cfg);
+		return ;
+	}
+	if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
+	{
+		cfg->method = "--complex";
+		complex_sort(a, b, cfg);
+		return ;
+	}
+	return ;
 }
 
 void	method_selection(t_list **a, t_list **b, t_config *cfg)
@@ -101,7 +101,7 @@ void	method_selection(t_list **a, t_list **b, t_config *cfg)
 	}
 	if (!m_strcmp(cfg->method, "--complex"))
 	{
-		medium_sort(a, b, cfg);
+		complex_sort(a, b, cfg);
 		return ;
 	}
 	else
