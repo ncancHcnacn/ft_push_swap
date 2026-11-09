@@ -40,25 +40,25 @@ Any selector flag works regardless of the input size or disorder.
 
 #### Simple — min/max extraction, O(n²)
 
-At each turn, the algorithm looks at the position of the current **minimum** and **maximum** of stack `a` and picks whichever is the closest to the top (using `ra` or `rra` depending on which direction is shorter):
+At each turn, the algorithm finds the **minimum** and the **maximum** of stack `a` and keeps the one located the closest to the top of the stack (smaller position). It is brought to the top with `ra` or `rra` (whichever direction is shorter), then:
 
 - if it is the minimum, it is pushed to `b` with `pb`;
-- if it is the maximum, it is pushed to `b` with `pb` followed by `rb`, so that the maximums accumulate at the bottom of `b`.
+- if it is the maximum, it is pushed to `b` with `pb` followed by a rotation, so that the maximums accumulate at the bottom of `b`.
 
-Once `a` is empty, the maximum is brought to the top of `b` and everything is pushed back to `a` with `pa`, which leaves `a` sorted. Each extraction costs up to O(n) rotations and is repeated about n/2 times, hence O(n²).
+Once `a` is empty, the maximum is brought to the top of `b` (`rb` / `rrb`) and everything is pushed back to `a` with `pa`, which leaves `a` sorted. Each extraction costs up to O(n) rotations and is repeated n times in the worst case, hence O(n²).
 
 #### Medium — chunk sort, O(n√n)
 
-Values are first replaced by their **rank**. The ranks are then split into chunks of size `√n` (computed from the stack size):
+Values are first replaced by their **rank**. The ranks are then split into chunks of size `√n` (integer square root of the stack size):
 
-1. for each chunk in increasing order, the elements whose rank belongs to the current chunk are pushed to `b` (`pb`, or `ra` to skip an element outside the chunk);
+1. for each chunk in increasing order, the elements whose rank belongs to the current chunk are pushed to `b` (`pb`, or `ra` to skip an element outside the chunk); the window moves to the next chunk once `b` holds every rank up to the end of the current one;
 2. once everything is in `b`, the element with the highest rank is repeatedly brought to the top of `b` (`rb` / `rrb`, whichever is shorter) and pushed back to `a` with `pa`.
 
 With `√n` chunks of `√n` elements, each element is moved with a cost of about O(√n) rotations, giving O(n√n) overall.
 
 #### Complex — radix sort, O(n log n)
 
-A binary **LSD radix sort** applied on the ranks of the values. For each bit, from the least significant to the most significant, the elements whose bit is `0` are pushed to `b` (`pb`) and the others are rotated in `a` (`ra`); `b` is then pushed back to `a` (`pa`). The number of passes is `⌈log₂(n)⌉` and each pass costs O(n) operations, hence O(n log n). Its number of operations is almost independent of the initial disorder.
+A binary **LSD radix sort** applied on the ranks of the values. For each bit, from the least significant to the most significant, the elements whose bit is `0` are pushed to `b` (`pb`) and the others are rotated in `a` (`ra`); `b` is then pushed back to `a` (`pa`). The number of passes is `⌈log₂(n)⌉` and each pass costs O(n) operations, hence O(n log n). Since the algorithm only looks at the ranks, its number of operations does not depend on the initial order of the list.
 
 #### Adaptive
 
@@ -87,8 +87,9 @@ Nothing is printed on stderr when the flag is absent.
 
 ```bash
 make        # builds the push_swap binary
+make bonus  # builds the checker
 make clean  # removes object files
-make fclean # removes object files and the binary
+make fclean # removes object files and the binaries
 make re     # fclean + all
 ```
 
@@ -109,6 +110,7 @@ A list passed as a single quoted argument can also be used:
 
 ```bash
 ARG="4 67 3 87 23"; ./push_swap $ARG
+./push_swap --complex "324 534 1243 534 23"
 ```
 
 ### Quick checks
@@ -128,35 +130,59 @@ ARG="4 67 3 87 23"; ./push_swap $ARG | ./checker $ARG
 
 ## Benchmarks
 
-All measurements below were made on lists of **100 distinct integers**, with several random lists generated for each disorder level. Values are the **total number of operations** printed by `--bench`.
+### Method
 
-### `--simple` (min/max extraction, O(n²))
+Values are the **total number of operations** needed to sort a list of distinct integers. For each disorder level, many random lists were generated (**100 lists for n = 100, 20 lists for n = 500**) and each cell shows `average (min–max)`. The figures were computed with `tools/sim.py`, a Python replica of the three algorithms that counts operations the same way as the program; `tools/bench.py` runs the real binary (`--bench`) for the same experiment.
 
-| Disorder | Measured operations | Average |
-|----------|---------------------|---------|
-| 0.05 | 335, 651, 321, 562, 275 | ≈ 429 |
-| 0.15 | 470, 522, 718, 557 | ≈ 567 |
-| 0.30 | 571, 622, 510, 639, 571 | ≈ 583 |
-| 0.50 | 1080, 1050, 1084, 1050 | ≈ 1066 |
-| 0.75 | 1100, 1100 | 1100 |
+```bash
+python3 tools/bench.py ./push_swap 100 20   # 100 numbers, 20 lists per disorder level
+python3 tools/bench.py ./push_swap 500 20   # 500 numbers
+```
 
-**Observations**
+### 100 numbers
 
-- The cost grows with the disorder, from roughly 300–600 operations on nearly sorted lists to about 1100 on heavily disordered ones.
-- Past a disorder of about 0.5, the count stabilizes around 1050–1100 operations: this is the practical worst case observed for 100 numbers, which is consistent with the quadratic nature of the algorithm (it does not exploit the existing order of the list).
-- At low disorder, results vary a lot from one list to another (275 to 651 at 0.05), because the position of the extremes in the list matters more than the global disorder.
+| Disorder | `--simple` | `--medium` | `--complex` |
+|---|---|---|---|
+| 0.05 | 685 (602–764) | 586 (520–644) | 1084 (1084–1084) |
+| 0.15 | 1206 (971–1353) | 717 (659–762) | 1084 (1084–1084) |
+| 0.30 | 1408 (1228–1571) | 778 (697–828) | 1084 (1084–1084) |
+| 0.50 | 1391 (1226–1551) | 809 (755–854) | 1084 (1084–1084) |
+| 0.75 | 1319 (1160–1487) | 843 (792–906) | 1084 (1084–1084) |
 
-### `--medium` (chunk sort, O(n√n))
+### 500 numbers
 
-*(To be completed.)*
+| Disorder | `--simple` | `--medium` | `--complex` |
+|---|---|---|---|
+| 0.05 | 10499 (9857–11345) | 6869 (6589–7073) | 6784 (6784–6784) |
+| 0.15 | 23319 (21190–25825) | 7729 (7512–7939) | 6784 (6784–6784) |
+| 0.30 | 28143 (26082–31361) | 8019 (7876–8186) | 6784 (6784–6784) |
+| 0.50 | 28703 (27401–31829) | 8207 (8032–8401) | 6784 (6784–6784) |
+| 0.75 | 27164 (25570–28535) | 8371 (8201–8559) | 6784 (6784–6784) |
 
-### `--complex` (radix sort, O(n log n))
+### Observations
 
-*(To be completed.)*
+- **`--simple`** is the most expensive and the most sensitive to the input: about 700 operations on a nearly sorted list of 100 numbers, then 1200–1400 as soon as the disorder reaches 0.15, and it stabilizes (about 28 000 operations for 500 numbers) above 0.3. It does not exploit the existing order, hence the quadratic cost.
+- **`--medium`** grows slowly with the disorder (586 → 843 for 100 numbers, 6869 → 8371 for 500) and is the best strategy on small and medium stacks: for 100 numbers it uses about 22 to 46 % fewer operations than `--complex`.
+- **`--complex`** always produces the same number of operations for a given size (1084 for 100 numbers, 6784 for 500), whatever the disorder. It has a high fixed cost on small stacks but the best growth: it becomes better than `--medium` from roughly 400 numbers on random lists, and is already on par with it at 500 numbers on nearly sorted lists.
+- These results are the reason for the **adaptive** strategy: no single algorithm is the best at every size and disorder level.
+
+### Efficiency and complexity
+
+The table compares the cost when the stack is 5 times bigger (random lists). The observed growth follows the theoretical complexity classes (the gap with the expectation comes from lower-order terms that matter at these sizes).
+
+| Algorithm | n = 100 | n = 500 | Observed ×(500/100) | Expected ×(500/100) |
+|---|---|---|---|---|
+| `--simple` O(n²) | 1336 | 28330 | ×21.2 | ×25.0 |
+| `--medium` O(n√n) | 802 | 8251 | ×10.3 | ×11.2 |
+| `--complex` O(n log n) | 1084 | 6784 | ×6.3 | ×6.7 |
+
+![Measured operations and fitted complexity curves](docs/complexity.png)
+
+The left graph shows the measured average number of operations (dots) and the fitted curve `c·f(n)` of each complexity class (dashed). On the log-log graph on the right, the slope of each curve is its growth order: `--simple` is the steepest, `--complex` the flattest.
 
 ### `--adaptive`
 
-*(To be completed.)*
+*(To complete: measurements of the adaptive strategy with `tools/bench.py`, same method as above.)*
 
 ## Resources
 
@@ -173,11 +199,13 @@ All measurements below were made on lists of **100 distinct integers**, with sev
 
 ### Use of AI
 
-> To be completed honestly by the project authors before submission.
+AI (Claude) was used as a support tool, never as a replacement for understanding:
 
-AI was used for the following tasks:
-
-- **README writing**: drafting and structuring this README from the subject requirements and from the algorithm descriptions and benchmark data provided by the authors.
-- *(Add here any other task, for example: explaining sorting concepts, brainstorming test cases, reviewing code. Specify which parts of the project were concerned.)*
+- **Finding errors and debugging**: spotting logic bugs, memory issues and crashes in our code.
+- **Help generation**: explaining sorting concepts, complexity classes and push_swap strategies.
+- **Tests**: generating test cases and the benchmark scripts (`tools/bench.py`, `tools/sim.py`).
+- **Makefile**: drafting and fixing the Makefile (rules, bonus target, no relink).
+- **Number generator**: script producing random lists of distinct integers with a chosen disorder level.
+- **README**: structuring this README, computing the benchmark tables and generating the complexity graph.
 
 All code was written, understood, and validated by the project authors.
