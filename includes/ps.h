@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 16:39:14 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 17:23:10 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -81,7 +81,7 @@ int		m_lstduplicata_checker(t_list *lst);
 //FLAGS_MANAGER
 void	flags_getter(int ac, char **av, t_config *config);
 //DISORDER
-int		compute_disorder(t_list *stacka);
+long	compute_disorder(t_list *stacka);
 //STACK_CREATION
 t_list	*get_data(t_config *config, char **av);
 //METHOD SELECTION

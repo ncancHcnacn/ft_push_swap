@@ -6,18 +6,18 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 16:40:49 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 17:27:38 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/ps.h"
 
-int	compute_disorder(t_list *stacka)
+long	compute_disorder(t_list *stacka)
 {
-	int		mistakes;
-	int		total_pairs;
-	t_list	*i;
-	t_list	*j;
+	long		mistakes;
+	long		total_pairs;
+	t_list		*i;
+	t_list		*j;
 
 	mistakes = 0;
 	total_pairs = 0;

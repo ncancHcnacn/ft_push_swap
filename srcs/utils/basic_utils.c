@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 03:26:36 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 17:19:25 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,6 +36,21 @@ int	m_strcmp(const char *s1, const char *s2)
 	return (s1[i] - s2[i]);
 }
 
+static void	int_overflow(long result, int sign)
+{
+	if (result > 2147483647 && sign == 1)
+	{
+		m_printf(STDERR, "Error\n");
+		exit(1);
+	}
+	if (result > 2147483648 && sign == -1)
+	{
+		m_printf(STDERR, "Error\n");
+		exit(1);
+	}
+	return ;
+}
+
 long	m_atoi(const char *str)
 {
 	long	result;
@@ -56,6 +71,7 @@ long	m_atoi(const char *str)
 	while (str[i] >= '0' && str[i] <= '9')
 	{
 		result = (result * 10) + (str[i] - '0');
+		int_overflow(result, sign);
 		i++;
 	}
 	return (result * sign);
