@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 00:12:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:18:01 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -84,7 +84,7 @@ int		compute_disorder(t_list *stacka);
 //STACK_CREATION
 t_list	*get_data(t_config *config, char **av);
 //METHOD SELECTION
-void	method_manager(t_list **a, t_list **b, t_config *cfg);
+void	method_selection(t_list **a, t_list **b, t_config *config);
 //SPLIT_UTILS
 char	**m_split(char const *s, const char c);
 //PRINTF_UTILS
@@ -92,7 +92,7 @@ int		m_printf(int fd, const char *format, ...);
 //BENCH
 void	bench_exe(t_config *config);
 //FREE
-void	free_stacks(t_list *a, t_list *b);
+void	free_stacks(t_list *stacka, t_list *stackb);
 //OPERATIONS
 void	sa(t_list **stacka, t_config *config);
 void	sb(t_list **stackb, t_config *config);

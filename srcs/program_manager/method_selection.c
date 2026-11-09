@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 00:08:34 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:28:26 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,27 +63,28 @@ int	m_lstduplicata_checker(t_list *lst)
 
 static void	adaptative_sort(t_list **a, t_list **b, t_config *cfg)
 {
-	if (cfg->disorder > 0 && cfg->disorder < 2000)
-	{
-		cfg->method = "--simple";
-		simple_sort(a, b, cfg);
+		if (cfg->disorder >= 0 && cfg->disorder < 2000)
+		{
+			cfg->method = "--simple";
+			simple_sort(a, b, cfg);
+			return ;
+		}
+		if (cfg->disorder >= 2000 && cfg->disorder < 5000)
+		{
+			cfg->method = "--medium";
+			medium_sort(a, b, cfg);
+			return ;
+		}
+//		if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
+//		{
+//			cfg->method = "--complex";
+//			complex_sort(a, b, cfg);
+//			return ;
+//		}
 		return ;
-	}
-	if (cfg->disorder >= 2000 && cfg->disorder < 5000)
-	{
-		cfg->method = "--medium";
-		medium_sort(a, b, cfg);
-		return ;
-	}
-//	if (cfg->disorder >= 5000 && cfg->disorder <= 10000)
-//	{
-//		cfg->method = "--complex";
-//		complex_sort(a, b, cfg);
-//		return ;
-//	}
 }
 
-void	method_manager(t_list **a, t_list **b, t_config *cfg)
+void	method_selection(t_list **a, t_list **b, t_config *cfg)
 {
 	cfg->disorder = compute_disorder(*a);
 	if (cfg->disorder == 0)
@@ -98,12 +99,12 @@ void	method_manager(t_list **a, t_list **b, t_config *cfg)
 		medium_sort(a, b, cfg);
 		return ;
 	}
-//	if (!m_strcmp(cfg->method, "--complex")))
+//	if (!m_strcmp(cfg->method, "--complex"))
 //	{
 //		complex_sort(a, b, cfg);
 //		return ;
 //	}
-	if (!m_strcmp(cfg->method, "--adaptative"))
+	else
 	{
 		adaptative_sort(a, b, cfg);
 		return ;

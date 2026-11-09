@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 00:35:43 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:03:58 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -18,7 +18,7 @@ static t_list	*m_lstnew(const char *content, int index)
 {
 	t_list	*new_node;
 
-	if (!content)
+	if (!content || !m_is_digit(content))
 		return (NULL);
 	new_node = malloc(sizeof(t_list));
 	if (!new_node)
@@ -28,8 +28,6 @@ static t_list	*m_lstnew(const char *content, int index)
 	new_node->priority = 0;
 	new_node->index = index;
 	new_node->rank = 0;
-	if (!m_is_digit(content))
-		return (NULL);
 	new_node->value = m_atoi(content);
 	return (new_node);
 }
@@ -61,13 +59,13 @@ t_list	*m_lstcreator(char **av)
 
 	stacka = NULL;
 	i = 0;
-	if (av || av[i])
-		return (free_stacks(stacka, NULL), NULL);
+	if (!av || !av[0])
+		return (NULL);
 	while (av[i])
 	{
 		new_node = m_lstnew(av[i], i);
 		if (!new_node)
-			return (free_stacks(stacka, NULL), NULL);
+			return (NULL);
 		m_lstadd_back(&stacka, new_node);
 		i++;
 	}

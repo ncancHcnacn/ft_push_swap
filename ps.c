@@ -6,34 +6,33 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 00:15:40 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:23:22 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/ps.h"
 
-int main(int ac, char **av)
+int	main(int ac, char **av)
 {
 	t_config	config;
 	t_list		*stacka;
 	t_list		*stackb;
 
 	if (ac == 1)
-		return (m_printf(STDERR, "Error\n"), 0);
+		return (0);
 	flags_getter(ac, av, &config);
 	stackb = NULL;
 	stacka = get_data(&config, av);
 	if (!stacka)
-		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 0);
+		return (m_printf(STDERR, "Error\n"), 0);
 	if (!m_lstduplicata_checker(stacka))
-		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 0);
-	method_manager(&stacka, &stackb, &config);
+		return (m_printf(STDERR, "Error\n"), 0);
+	method_selection(&stacka, &stackb, &config);
 	if (config.bench == TRUE)
 		bench_exe(&config);
 	free_stacks(stacka, stackb);
 	return (0);
 }
-
 /*
 int	main(int ac, char **av)
 {
