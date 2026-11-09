@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:09:03 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:58:04 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,14 +43,24 @@ static int	ins_val_btwn_mn_mx(t_list **stacka)
 		return (max);
 }
 
+static	void	ins_push_to_b(t_list **a, t_list **b, int val, t_config *cfg)
+{
+	if (val == sort_get_higher(a))
+	{
+		pb(a, b, cfg);
+		rr(a, b, cfg);
+	}
+	else
+		pb(a, b, cfg);
+	return ;
+}
+
 void	simple_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	value;
 	int	size;
 	int	pos;
 
-	if (!*stacka)
-		return ;
 	size = sort_get_size(stacka);
 	while (*stacka)
 	{
@@ -62,13 +72,7 @@ void	simple_sort(t_list **stacka, t_list **stackb, t_config *config)
 		else
 			while ((*stacka)->value != value)
 				rra(stacka, config);
-		if (value == sort_get_higher(stacka))
-		{
-			pb(stacka, stackb, config);
-			rr(stacka, stackb, config);
-		}
-		else
-			pb(stacka, stackb, config);
+		ins_push_to_b(stacka, stackb, value, config);
 		size--;
 	}
 	ins_clear_stackb(stacka, stackb, config);

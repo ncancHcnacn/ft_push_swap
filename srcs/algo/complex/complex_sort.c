@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:10:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 15:48:49 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:54:30 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ static void	ra_get_rank(t_list **stack)
 	return ;
 }
 
-static int	ra_get_max_bit(int	size)
+static int	ra_get_max_bit(int size)
 {
 	int	max_bit;
 
@@ -71,5 +71,4 @@ void	complex_sort(t_list **stacka, t_list **stackb, t_config *config)
 			pa(stacka, stackb, config);
 		bit++;
 	}
-
 }
