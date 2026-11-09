@@ -25,7 +25,11 @@ BONUS_SRC	= bonus/checker.c \
 			  bonus/operations/push.c \
 			  bonus/operations/reverse_rotate.c \
 			  bonus/operations/rotate.c \
-			  bonus/operations/swap.c
+			  bonus/operations/swap.c \
+			  bonus/utils/gnl_utils/gnl.c \
+			  bonus/utils/gnl_utils/gnl_utils.c \
+			  bonus/utils/printf_utils/m_printf.c \
+			  bonus/utils/printf_utils/printf_utils.c \
 
 OBJ			= $(SRC:.c=.o)
 BONUS_OBJ	= $(BONUS_SRC:.c=.o)

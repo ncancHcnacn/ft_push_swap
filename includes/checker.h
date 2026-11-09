@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:57:05 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:05:05 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 19:26:32 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,5 +59,10 @@ void	rr(t_list **stacka, t_list **stackb);
 void	rra(t_list **stacka);
 void	rrb(t_list **stackb);
 void	rrr(t_list **stacka, t_list **stackb);
+//GNL
+char	*get_next_line(int fd);
+//PRINTF
+int		m_printf(int fd, const char *format, ...);
+
 
 #endif
