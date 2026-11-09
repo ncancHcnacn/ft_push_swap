@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 16:20:31 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:39:14 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -42,7 +42,7 @@ typedef struct s_config
 {
 	int		bench;
 	char	*method;
-	int		adaptive;
+	char	*method2;
 	int		disorder;
 	int		opp_t;
 	int		starting_index;
