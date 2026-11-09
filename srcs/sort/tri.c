@@ -11,47 +11,54 @@
 /* ************************************************************************** */
 
 #include "tri.h"
-#include <limits.h>
 
 int	is_sorted(t_list *list_a)
 {
-	if (!list_a)
-		return (1);
-	while (list_a->next)
+	t_list	*current;
+
+	current = list_a
+	while (current->next)
 	{
-		if (list_a->value > list_a->next->value)
+		if (current->value > current->next->value)
 			return (0);
-		list_a = list_a->next;
+		current = current->next;
 	}
 	return (1);
 }
 
 void	sort_two(t_list **list_a)
 {
-	if (!is_sorted(*list_a))
+	if (!is_sorted)
 		sa(list_a);
 }
 
 void	sort_three(t_list **list_a)
 {
-	t_list	*top;
+	t_list	*current;
 
-	top = *list_a;
-	if (top->value > top->next->value && top->value > top->next->next->value)
+	if (!is_sorted)
+		current = list_a[0];
 	{
-		ra(list_a);
-		if (!is_sorted(*list_a))
+		if ((current->value > current->next->value) && \
+				(current->value > current->next->next->value))
+		{
+			ra(list_a);
+			if (!is_sorted)
+				sa(list_a);
+			return ;
+		}
+		else if ((current->next->value > current->value) && \
+				(current->next->value > current->next->next->value))
+		{
+			rra(list_a);
+			if (!is_sorted)
+				sa(list_a);
+			return ;
+		}
+		else
 			sa(list_a);
+		return ;
 	}
-	else if (top->next->value > top->value \
-			&& top->next->value > top->next->next->value)
-	{
-		rra(list_a);
-		if (!is_sorted(*list_a))
-			sa(list_a);
-	}
-	else if (!is_sorted(*list_a))
-		sa(list_a);
 }
 
 void	ps_complex(t_list **list_a, t_list **list_b)
@@ -59,34 +66,47 @@ void	ps_complex(t_list **list_a, t_list **list_b)
 	int	list_len;
 
 	list_len = m_lstsize(*list_a);
-	if (list_len == 2)
+	if (list_len = 2)
 		sort_two(list_a);
-	else if (list_len == 2)
+	else if (list_len = 2)
 		sort_three(list_a);
 	else
 		sort_complex(list_a, list_b);
 }
 
-
-t_list	*get_max_value_node(t_list *list)
+void	sort_complex(t_list **list_a, t_list **list_b)
 {
-	t_list	*max_node;
-	long	max_val;
+	int	list_len;
 
-	if (!list)
-		return (NULL);
-	max_node = list;
-	max_val = list->value;
-	while (list)
+	list_len = m_lstsize(*list_a);
+	pb(list_a, list_b);
+	if (list_len > 3)
+		pb(list_a, list_b);
+	while (list_len > 3)
 	{
-		if (list->value > max_val)
-		{
-			max_val = list->value;
-			max_node = list;
-		}
-		list = list->next;
+
+		list_len--;
 	}
-	return (max_node);
+	sort_three(list_a);
+
+}
+
+t_list	*get_max_value_node(t_list **list)
+{
+	t_list	*r;
+	int		i;
+	long	v;
+
+	r = NULL;
+	i = 0;
+	v = -9223372036854775808;
+	while (list[i])
+	{
+		if (list->value > v)
+			r = list;
+		i++;
+	}
+	return (r);
 }
 
 void	get_target(t_list *list_a, t_list *list_b)
@@ -97,9 +117,8 @@ void	get_target(t_list *list_a, t_list *list_b)
 
 	while (list_a)
 	{
-		best_target_value = LLONG_MIN;
+		best_target_value = -9223372036854775808;
 		current_node_b = list_b
-		target_node = NULL;
 		while (current_node_b)
 		{
 			if ((current_node_b->value < list_a->value) && \
@@ -110,7 +129,7 @@ void	get_target(t_list *list_a, t_list *list_b)
 			}
 			current_node_b = current_node_b->next;
 		}
-		if (!target_node)
+		if (best_target_value == -9223372036854775808)
 			list_a->target = get_max_value_node(list_b);
 		else
 			list_a-target = target_node;
@@ -118,99 +137,39 @@ void	get_target(t_list *list_a, t_list *list_b)
 	}
 }
 
-void	get_cost(t_list *list_a, t_list *list_b)
+void	get_cost(t_list *list_a, t_list *list_b) \\je travaille ici
 {
-	int	len_a;
-	int	len_b;
+	int	list_len_a;
+	int	list_len_b;
 
-	len_a = m_lstsize(list_a);
-	len_b = m_lstsize(list_b);
+	list_len_a = m_lstsize(list_a);
+	list_len_b = m_lstsize(list_b);
 	while (list_a)
 	{
-		if (list_a->above_median)
-			list_a->push_cost = list_a->index;
-		else
-			list_a->push_cost = len_a - (list_a->index);
-		if (list_a->target_node->above_median)
-			list_a->push_cost += list_a->target_node->index;
-		else
-			list_a->push_cost += len_b - (list_a->target_node->index);
-		list_a = list_a->next;
+		list_a->push_cost = list_a->index;
+		if(!(list_a->above_median))
+			list_a->push_cost = list_len_a - (list_a->index;)
 	}
 }
 
-t_list	*get_cheapest(t_list *list_a)
+t_list	*get_cheapest(t_list **list_a, t_list **list_b)
 {
-	t_list	*cheapest_node;
-	long	cheapest_cost;
+	int 	i;
+	t_list	current_cheapest_node
+	long	current_cheapest_cost;
 
-	if (!list_a)
-		return (NULL);
-	cheapest_node = list_a;
-	cheapest_cost = list_a->push_cost;
-	while (list_a)
+
+	i = 0;
+	current_cheapest_node = NULL;
+	current_cheapest_cost = 9223372036854775807;
+	while (list_a[i])
 	{
-		if (list_a->push_cost < cheapest_cost)
+		if (list_a[i]->push_cost < current_cheapest_cost)
 		{
-			cheapest_cost = list_a->push_cost;
-			cheapest_node = list_a;
+			current_cheapest_node = list_a[i];
+			current_cheapest_cost = list_a[i]->push_cost;
 		}
-		list_a = list_a->next;
+		i++;
 	}
-	return (cheapest_node);
-}
-
-void	rotate_both(t_list **a, t_list **b, t_list *curr, int rev)
-{
-	while (*a != curr && *b != curr->target_node)
-	{
-		if (rev)
-			rrr(a, b);
-		else
-			rr(a, b);
-	}
-}
-
-void	do_cheapest(t_list **list_a, t_list **list_b, t_list *cheapest)
-{
-	if (cheapest->above_median && cheapest->target_node->above_median)
-		rotate_both(list_a, list_b, cheapest, 0);
-	else if (!cheapest->above_median && !cheapest->target_node->above_median)
-		rotate_both(list_a, list_b, cheapest, 1);
-	while (*list_a != cheapest)
-	{
-		if (cheapest->above_median)
-			ra(list_a);
-		else
-			rra(list_a);
-	}
-	while (*list_b != cheapest->target_node)
-	{
-		if (cheapest->target_node->above_median)
-			rb(list_b);
-		else
-			rrb(list_b);
-	}
-	pb(list_a, list_b);
-}
-
-void	sort_complex(t_list **list_a, t_list **list_b)
-{
-	int	list_len;
-
-	list_len = m_lstsize(*list_a);
-	pb(list_a, list_b);
-	pb(list_a, list_b);
-	list_len -= 2;
-	while (list_len > 3)
-	{
-		init_nodes_a(*list_a, *list_b);
-		do_cheapest(list_a, list_b, get_cheapest(*list_a));
-		list_len--;
-	}
-	sort_three(list_a);
-	while (*list_b)
-	{
-		
-	}
+	return (current_cheapest_node);
 }

@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 23:02:08 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 03:29:17 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:20:55 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -106,6 +106,7 @@ void	method_selection(t_list **a, t_list **b, t_config *cfg)
 	}
 	else
 	{
+		cfg->adaptive = TRUE;
 		adaptive_sort(a, b, cfg);
 		return ;
 	}

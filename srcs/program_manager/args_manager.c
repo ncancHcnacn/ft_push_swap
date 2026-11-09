@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 15:03:50 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 02:49:27 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 16:21:11 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,6 +25,7 @@ static void	config_init(t_config *config)
 	config->starting_index = 1;
 	config->bench = FALSE;
 	config->method = "--adaptive";
+	config->adaptive = TRUE;
 	config->disorder = 0;
 	config->opp_t = 0;
 	config->size = 0;
