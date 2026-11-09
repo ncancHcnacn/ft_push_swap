@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:01:37 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:02:13 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:28:26 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,4 +49,3 @@ void	rr(t_list **stacka, t_list **stackb)
 	rotate(stackb);
 	return ;
 }
-

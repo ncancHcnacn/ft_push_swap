@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:59:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:00:30 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:28:18 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,4 +41,3 @@ void	pb(t_list **stacka, t_list **stackb)
 	push(stackb, stacka);
 	return ;
 }
-

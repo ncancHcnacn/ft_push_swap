@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:35:49 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:28:02 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -51,7 +51,6 @@ t_list	*get_data(char **av)
 		stacka = m_lstcreator(av + 1);
 	return (stacka);
 }
-
 
 static t_list	*m_lstnew(const char *content, int index)
 {

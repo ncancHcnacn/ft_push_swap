@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:57:05 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 20:32:21 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:28:53 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -75,7 +75,5 @@ int		m_lstduplicata_checker(t_list *lst);
 t_list	*m_lstcreator(char **av);
 t_list	*get_data(char **av);
 char	**m_split(const char *str, const char c);
-
-
 
 #endif

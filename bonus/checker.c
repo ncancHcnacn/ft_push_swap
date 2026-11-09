@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:08:52 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 20:59:53 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:26:33 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,16 +92,19 @@ int	main(int ac, char **av)
 {
 	t_list	*stacka;
 	t_list	*stackb;
-	int	disorder;
 
 	if (ac == 1)
-		return (0);
+		return (m_printf(STDERR, "Error\n"), 1);
 	stackb = NULL;
 	stacka = get_data(av);
-	disorder = compute_disorder(stacka);
-	m_printf(STDOUT, "\nCOMPUTE DISORDER AVANT = %f\n", disorder);
-	input_reader(&stacka, &stackb);
-	disorder = compute_disorder(stacka);
-	m_printf(STDOUT, "\nCOMPUTE DISORDER APRES = %f\n", disorder);
-	return (0);
+	if (!stacka)
+		return (m_printf(STDERR, "Error\n"), 1);
+	if (!m_lstduplicata_checker(stacka))
+		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n", 1));
+	if (input_reader(&stacka, &stackb) == 0)
+		return (free_stacks(stacka, stackb), m_printf(STDERR, "Error\n"), 1);
+	if (compute_disorder(stacka) == 0 && !stackb)
+		return (free_stacks(stacka, stackb), m_printf(STDOUT, "OK\n"), 0);
+	else
+		return (free_stacks(stacka, stackb), m_printf(STDOUT, "KO\n"), 1);
 }

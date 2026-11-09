@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:02:20 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:03:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:28:35 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,4 +42,3 @@ void	ss(t_list **stacka, t_list **stackb)
 	swap(stackb);
 	return ;
 }
-
