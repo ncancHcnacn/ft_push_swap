@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:21:01 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 21:47:40 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:38:06 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ static	void	swap(t_list **stacka)
 {
 	int	tmp;
 
-	if (!*stacka)
+	if (!*stacka || (sort_get_size(stacka) < 2))
 		return ;
 	tmp = (*stacka)->value;
 	(*stacka)->value = (*stacka)->next->value;

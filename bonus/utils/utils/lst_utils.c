@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 21:28:02 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:41:42 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -18,8 +18,12 @@ void	free_stacks(t_list *stacka, t_list *stackb)
 {
 	t_list	*tmp;
 
-	if (stackb)
-		free(stackb);
+	while (stackb)
+	{
+		tmp = stackb;
+		stackb = stackb->next;
+		free(tmp);
+	}
 	while (stacka)
 	{
 		tmp = stacka;

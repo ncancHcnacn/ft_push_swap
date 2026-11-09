@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:08:52 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 21:26:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:30:17 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ int	main(int ac, char **av)
 	t_list	*stackb;
 
 	if (ac == 1)
-		return (m_printf(STDERR, "Error\n"), 1);
+		return (1);
 	stackb = NULL;
 	stacka = get_data(av);
 	if (!stacka)

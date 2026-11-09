@@ -6,17 +6,32 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 19:02:20 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 21:28:35 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 21:37:30 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/checker.h"
 
+static int	sort_get_size(t_list **stack)
+{
+	t_list	*ptr;
+	int		size;
+
+	size = 0;
+	ptr = *stack;
+	while (ptr)
+	{
+		size++;
+		ptr = ptr->next;
+	}
+	return (size);
+}
+
 static	void	swap(t_list **stacka)
 {
 	int	tmp;
 
-	if (!*stacka)
+	if (!*stacka || (sort_get_size(stacka) < 2))
 		return ;
 	tmp = (*stacka)->value;
 	(*stacka)->value = (*stacka)->next->value;
