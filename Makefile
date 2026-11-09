@@ -30,6 +30,10 @@ BONUS_SRC	= bonus/checker.c \
 			  bonus/utils/gnl_utils/gnl_utils.c \
 			  bonus/utils/printf_utils/m_printf.c \
 			  bonus/utils/printf_utils/printf_utils.c \
+			  bonus/utils/utils/basic_utils.c \
+			  bonus/utils/utils/lst_utils.c \
+			  bonus/utils/utils/split_utils.c \
+			  bonus/utils/utils/prog_utils.c \
 
 OBJ			= $(SRC:.c=.o)
 BONUS_OBJ	= $(BONUS_SRC:.c=.o)
