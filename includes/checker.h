@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 18:57:05 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 19:26:32 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 19:36:12 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -63,6 +63,17 @@ void	rrr(t_list **stacka, t_list **stackb);
 char	*get_next_line(int fd);
 //PRINTF
 int		m_printf(int fd, const char *format, ...);
+//UTILS
+void	m_free_split(char **tab);
+int		m_strcmp(const char *s1, const char *s2);
+long	m_atoi(const char *str);
+int		m_is_digit(const char *content);
+void	free_stacks(t_list *stacka, t_list *stackb);
+//STACK CREATION
+t_list	*m_lstcreator(char **av);
+t_list	*get_data(char **av);
+char	**m_split(const char *str, const char c);
+
 
 
 #endif
