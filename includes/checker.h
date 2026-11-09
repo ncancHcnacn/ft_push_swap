@@ -1,0 +1,63 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   checker.h                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/09 18:57:05 by ncanchel          #+#    #+#             */
+/*   Updated: 2026/11/09 19:05:05 by ncanchel         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#ifndef CHECKER_H
+# define CHECKER_H
+
+//INCLUDES
+# include <unistd.h>
+# include <stdlib.h>
+# include <stdio.h>
+# include <stdarg.h>
+
+//DEFINES
+# ifndef TRUE
+#  define TRUE 1
+# endif
+# ifndef FALSE
+#  define FALSE 0
+# endif
+# ifndef STDIN
+#  define STDIN 0
+# endif
+# ifndef STDOUT
+#  define STDOUT 1
+# endif
+# ifndef STDERR
+#  define STDERR 2
+# endif
+
+//STACK STRUCT
+typedef struct s_list
+{
+	int				value;
+	int				index;
+	int				priority;
+	int				rank;
+	struct s_list	*next;
+	struct s_list	*prev;
+}	t_list;
+//PROTOTYPES
+//OPERATIONS
+void	sa(t_list **stacka);
+void	sb(t_list **stackb);
+void	ss(t_list **stacka, t_list **stackb);
+void	pa(t_list **stacka, t_list **stackb);
+void	pb(t_list **stacka, t_list **stackb);
+void	ra(t_list **stacka);
+void	rb(t_list **stackb);
+void	rr(t_list **stacka, t_list **stackb);
+void	rra(t_list **stacka);
+void	rrb(t_list **stackb);
+void	rrr(t_list **stacka, t_list **stackb);
+
+#endif
