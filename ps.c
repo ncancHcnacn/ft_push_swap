@@ -6,12 +6,11 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:30:06 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:23:22 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:51:02 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "includes/ps.h"
-
 int	main(int ac, char **av)
 {
 	t_config	config;
@@ -114,7 +113,7 @@ int	main(int ac, char **av)
 		}
 		if (step == 0)
 		{
-			chunk_sort(&stacka, &stackb, &config);
+			method_selection(&stacka, &stackb, &config);
 		}
 		step++;
 	}

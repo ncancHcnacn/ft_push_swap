@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/06 14:22:07 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/07 21:52:37 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 01:54:46 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,7 @@ void	rra(t_list **stacka, t_config *config)
 {
 	reverse_rotate(stacka);
 	config->rra_t += 1;
-	m_printf(STDIN, "rra\n");
+	m_printf(STDOUT, "rra\n");
 	return ;
 }
 
@@ -41,7 +41,7 @@ void	rrb(t_list **stackb, t_config *config)
 {
 	reverse_rotate(stackb);
 	config->rrb_t += 1;
-	m_printf(STDIN, "rrb\n");
+	m_printf(STDOUT, "rrb\n");
 	return ;
 }
 
@@ -50,6 +50,6 @@ void	rrr(t_list **stacka, t_list **stackb, t_config *config)
 	reverse_rotate(stacka);
 	reverse_rotate(stackb);
 	config->rrr_t += 1;
-	m_printf(STDIN, "rrr\n");
+	m_printf(STDOUT, "rrr\n");
 	return ;
 }
