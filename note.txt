@@ -1,2 +1,0 @@
-./gen.sh 500 0.1 && ./push_swap $(cat args.txt) | wc -l
-shuf -i 0-9999 -n 100 > args.txt && ./push_swap --bench --simple $(cat args.txt) | wc -l
