@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:45:54 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:59:33 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 03:23:08 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -36,11 +36,11 @@ int	m_strcmp(const char *s1, const char *s2)
 	return (s1[i] - s2[i]);
 }
 
-int	m_atoi(const char *str)
+long	m_atoi(const char *str)
 {
-	int	result;
-	int	sign;
-	int	i;
+	long	result;
+	int		sign;
+	int		i;
 
 	i = 0;
 	result = 0;

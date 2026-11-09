@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/05 18:47:38 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 01:37:18 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/09 03:21:17 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:50:10 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -17,8 +17,12 @@
 static t_list	*m_lstnew(const char *content, int index)
 {
 	t_list	*new_node;
+	long	value;
 
 	if (!content || !m_is_digit(content))
+		return (NULL);
+	value = m_atoi(content);
+	if (value > 2147483647 || value < -2147483648)
 		return (NULL);
 	new_node = malloc(sizeof(t_list));
 	if (!new_node)
@@ -28,7 +32,7 @@ static t_list	*m_lstnew(const char *content, int index)
 	new_node->priority = 0;
 	new_node->index = index;
 	new_node->rank = 0;
-	new_node->value = m_atoi(content);
+	new_node->value = value;
 	return (new_node);
 }
 
