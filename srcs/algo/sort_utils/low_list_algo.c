@@ -6,11 +6,19 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:11:02 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/10 20:05:10 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 20:39:28 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes/ps.h"
+
+int	chunk_size_getter(t_list **stack)
+{
+	if (sort_get_size(stack) >= 300)
+		return (45);
+	else
+		return (m_sqrt(sort_get_size(stack)));
+}
 
 static void	low_list_sort_two(t_list **stacka, t_config *config)
 {
