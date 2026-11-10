@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:11:02 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/10 20:39:28 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 20:44:25 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 int	chunk_size_getter(t_list **stack)
 {
-	if (sort_get_size(stack) >= 300)
+	if (sort_get_size(stack) == 500)
 		return (45);
 	else
 		return (m_sqrt(sort_get_size(stack)));

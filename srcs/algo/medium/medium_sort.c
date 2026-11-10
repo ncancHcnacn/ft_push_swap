@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/10 20:37:06 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 21:06:01 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -112,7 +112,12 @@ void	medium_sort(t_list **stacka, t_list **stackb, t_config *config)
 			max += chunk_size;
 		}
 		if ((*stacka)->rank <= max && (*stacka)->rank >= min)
+		{
 			pb(stacka, stackb, config);
+			if ((*stackb)->rank < min + chunk_size / 2)
+					rb(stackb, config);
+		}
+
 		else
 			ra(stacka, config);
 	}
