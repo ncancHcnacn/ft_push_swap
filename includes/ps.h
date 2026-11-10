@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 17:23:10 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 18:35:02 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -116,4 +116,5 @@ int		m_sqrt(int nb);
 void	simple_sort(t_list **stacka, t_list **stackb, t_config *config);
 void	medium_sort(t_list **stacka, t_list **stackb, t_config *config);
 void	complex_sort(t_list **stacka, t_list **stackb, t_config *config);
+void	low_list_sort(t_list **stacka, t_list **stackb, t_config *config);
 #endif

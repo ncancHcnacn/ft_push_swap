@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/07 17:42:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/09 16:58:04 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 19:26:17 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,6 +62,11 @@ void	simple_sort(t_list **stacka, t_list **stackb, t_config *config)
 	int	pos;
 
 	size = sort_get_size(stacka);
+	if (size <= 2)
+	{
+		low_list_sort(stacka, stackb, config);
+		return ;
+	}
 	while (*stacka)
 	{
 		value = ins_val_btwn_mn_mx(stacka);
