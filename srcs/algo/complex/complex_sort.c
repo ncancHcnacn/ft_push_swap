@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/09 15:10:31 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/10 19:28:02 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/10 20:09:11 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,29 +48,24 @@ static int	ra_get_max_bit(int size)
 void	complex_sort(t_list **stacka, t_list **stackb, t_config *config)
 {
 	int	size;
-	int	max_bit;
 	int	bit;
 	int	i;
 
-	size = sort_get_size(stacka);
-	if (size <= 3)
-	{
-		low_list_sort(stacka, stackb, config);
+	low_list_sort(stacka, stackb, config);
+	if (compute_disorder(*stacka) == 0)
 		return ;
-	}
+	size = sort_get_size(stacka);
 	ra_get_rank(stacka);
-	max_bit = ra_get_max_bit(size);
 	bit = 0;
-	while (bit < max_bit)
+	while (bit < ra_get_max_bit(size))
 	{
 		i = 0;
-		while (i < size)
+		while (i++ < size)
 		{
 			if (((*stacka)->rank >> bit & 1) == 0)
 				pb(stacka, stackb, config);
 			else
 				ra(stacka, config);
-			i++;
 		}
 		while (*stackb)
 			pa(stacka, stackb, config);
