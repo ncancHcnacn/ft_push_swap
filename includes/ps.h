@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/31 03:23:46 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/10 20:37:39 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/11 00:34:45 by ncanchel         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*   Updated: 2026/11/06 11:49:17 by comaheux         ###   ########.fr       */
 /*                                                                            */
@@ -113,6 +113,8 @@ int		sort_get_lower(t_list **stack);
 int		sort_get_higher(t_list **stack);
 int		sort_get_pos(t_list **stack, int min);
 int		m_sqrt(int nb);
+void	clean_when_three(t_list **stack, t_config *config);
+void	low_list_sort_three(t_list **stack, t_config *config);
 void	simple_sort(t_list **stacka, t_list **stackb, t_config *config);
 void	medium_sort(t_list **stacka, t_list **stackb, t_config *config);
 int		chunk_size_getter(t_list **stack);

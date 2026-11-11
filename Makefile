@@ -21,6 +21,8 @@ SRC			= ps.c \
 			  srcs/algo/complex/complex_sort.c \
 			  srcs/algo/sort_utils/sort_utils.c \
 			  srcs/algo/sort_utils/low_list_algo.c \
+			  srcs/algo/medium/medium_utils1.c \
+			  srcs/algo/medium/medium_utils2.c \
 
 BONUS_SRC	= bonus/checker.c \
 			  bonus/operations/push.c \
