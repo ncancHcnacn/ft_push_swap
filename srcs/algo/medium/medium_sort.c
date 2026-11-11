@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/11 01:01:11 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/11 01:22:45 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,24 +44,21 @@ static void	restore_stack(t_list **a, t_list **b, t_config *cfg, t_chunk *ch)
 
 static	void	gen_ch(t_list **a, t_list **b, t_config *cfg, t_chunk *ch)
 {
-	while (sort_get_size(a) > 3)
+	while (*a)
 	{
 		update_chunk(b, ch);
 		if ((*a)->rank >= ch->min && (*a)->rank <= ch->max)
 		{
 			rb_manager(b, cfg, ch);
 			pb(a, b, cfg);
-			if (sort_get_size(b) > 1
-				&& (*b)->rank < ((ch->min + ch->max) / 2))
+			if (sort_get_size(b) > 1 && (*b)->rank < ((ch->min + ch->max) / 2))
 				ch->waited_rb = TRUE;
 		}
+		else if (rotate_decider(a, ch))
+			ra_to_rr(a, b, cfg, ch);
 		else
-			if (rotate_decider(a, ch))
-				ra_to_rr(a, b, cfg, ch);
-			else
-				rra(a, cfg);
+			rra(a, cfg);
 	}
-	clean_when_three(a, cfg);
 	return ;
 }
 
@@ -75,6 +72,5 @@ void	medium_sort(t_list **stacka, t_list **stackb, t_config *config)
 		return ;
 	gen_ch(stacka, stackb, config, &ch);
 	restore_stack(stacka, stackb, config, &ch);
-
 	return ;
 }
