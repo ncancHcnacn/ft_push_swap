@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 22:36:04 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/11 01:23:20 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/11 01:33:52 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,9 +21,7 @@ typedef struct s_chunk
 	int		chunk_size;
 	int		min;
 	int		max;
-	int		offset;
 	int		waited_rb;
-	int		waited_ra;
 }			t_chunk;
 
 //UTILS

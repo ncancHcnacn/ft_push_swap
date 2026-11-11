@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 22:27:32 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/11 01:23:14 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/11 01:41:11 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -42,9 +42,7 @@ void	chunk_init(t_chunk *chunk, t_list **a)
 	chunk->chunk_size = chunk_size_getter(a);
 	chunk->min = 0;
 	chunk->max = chunk->chunk_size - 1;
-	chunk->offset = chunk->max;
 	chunk->waited_rb = FALSE;
-	chunk->waited_ra = FALSE;
 }
 
 void	update_chunk(t_list **b, t_chunk *ch)
