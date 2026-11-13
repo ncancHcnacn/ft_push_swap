@@ -6,7 +6,7 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 18:11:02 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/11 00:35:58 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/12 11:23:17 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static void	low_list_sort_two(t_list **stacka, t_config *config)
 	return ;
 }
 
-void	low_list_sort_three(t_list **stacka, t_config *config)
+static void	low_list_sort_three(t_list **stacka, t_config *config)
 {
 	int	min;
 	int	max;

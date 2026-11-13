@@ -6,14 +6,14 @@
 /*   By: ncanchel <marvin@42.fr>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/08 00:45:40 by ncanchel          #+#    #+#             */
-/*   Updated: 2026/11/11 02:13:45 by ncanchel         ###   ########.fr       */
+/*   Updated: 2026/11/12 11:28:15 by ncanchel         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../../includes/ps.h"
 #include "medium_sort.h"
 
-void	find_element(t_list **b, t_config *cfg, t_chunk *ch)
+static void	find_element(t_list **b, t_config *cfg, t_chunk *ch)
 {
 	int	size;
 
